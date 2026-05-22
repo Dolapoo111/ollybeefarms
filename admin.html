@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — Ollybee Farms</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0d1f4e;
+            --amber: #f5a623;
+            --light-bg: #f0f4ff;
+            --gray: #6b7280;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--light-bg);
+            color: #111;
+        }
+        h1, h2, h3, h4 { font-family: 'Exo 2', sans-serif; font-weight: 700; }
+
+        /* Login Screen */
+        #loginScreen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--navy) 0%, #0a3060 100%);
+        }
+        .login-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 50px 40px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .login-card h2 { color: var(--navy); text-align: center; margin-bottom: 8px; }
+        .login-card p { color: var(--gray); text-align: center; margin-bottom: 30px; font-size: 14px; }
+        .login-card .form-control {
+            padding: 14px 18px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+        .login-card .form-control:focus {
+            border-color: var(--amber);
+            box-shadow: 0 0 0 4px rgba(245,166,35,0.1);
+            outline: none;
+        }
+        .btn-login {
+            background: var(--amber);
+            color: var(--navy);
+            padding: 14px;
+            border-radius: 50px;
+            font-weight: 700;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+        .btn-login:hover { background: #e09513; }
+        .login-error { color: #ef4444; font-size: 14px; text-align: center; margin-top: 12px; display: none; }
+
+        /* Dashboard */
+        #dashboard { display: none; }
+        .admin-header {
+            background: var(--navy);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .admin-header h4 { color: #fff; margin: 0; }
+        .admin-header a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14px; }
+        .admin-header a:hover { color: var(--amber); }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .stat-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+        .stat-card .number { font-size: 32px; font-weight: 800; color: var(--navy); }
+        .stat-card .label { color: var(--gray); font-size: 14px; margin-top: 4px; }
+
+        .section-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+        .section-card h5 {
+            color: var(--navy);
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--amber);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .section-card h5 i { color: var(--amber); margin-right: 8px; }
+        .table { font-size: 14px; margin: 0; }
+        .table th { color: var(--navy); font-weight: 600; white-space: nowrap; }
+        .badge-pending { background: #fef3c7; color: #92400e; }
+        .badge-read { background: #d1fae5; color: #065f46; }
+        .badge-unread { background: #fee2e2; color: #991b1b; }
+        .badge-processing { background: #dbeafe; color: #1e40af; }
+        .badge-delivered { background: #d1fae5; color: #065f46; }
+
+        .btn-sm { padding: 4px 12px; font-size: 12px; border-radius: 50px; }
+        .empty-state { text-align: center; padding: 40px; color: var(--gray); }
+
+        /* News form modal */
+        .modal-content { border-radius: 16px; }
+        .modal-header { border-bottom: 2px solid var(--amber); }
+        .modal-header h5 { color: var(--navy); }
+        .modal .form-control { border-radius: 12px; padding: 12px 16px; border: 2px solid #e5e7eb; }
+        .modal .form-control:focus { border-color: var(--amber); box-shadow: 0 0 0 4px rgba(245,166,35,0.1); }
+        .modal .btn-amber {
+            background: var(--amber);
+            color: var(--navy);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+        }
+        .modal .btn-amber:hover { background: #e09513; }
+
+        .dataTables_wrapper { font-size: 14px; }
+        .dataTables_filter input { border: 2px solid #e5e7eb; border-radius: 8px; padding: 6px 12px; }
+        .dataTables_filter input:focus { border-color: var(--amber); outline: none; }
+
+        /* Toast notification */
+        .toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; }
+        .toast-notification {
+            background: var(--navy); color: #fff; padding: 14px 24px; border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 10px;
+            font-size: 14px; transform: translateX(120%); transition: transform 0.4s ease;
+            margin-bottom: 10px; min-width: 280px;
+        }
+        .toast-notification.show { transform: translateX(0); }
+        .toast-notification.success { border-left: 4px solid #22c55e; }
+        .toast-notification.error { border-left: 4px solid #ef4444; }
+        .toast-notification i { font-size: 18px; }
+        .toast-notification .close-toast { margin-left: auto; cursor: pointer; opacity: 0.7; }
+        .toast-notification .close-toast:hover { opacity: 1; }
+
+        /* Loading overlay */
+        .loading-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255,255,255,0.8); z-index: 1000;
+            display: none; align-items: center; justify-content: center; flex-direction: column;
+        }
+        .loading-overlay.active { display: flex; }
+        .spinner-large { width: 50px; height: 50px; border: 4px solid var(--light-bg); border-top-color: var(--amber); border-radius: 50%; animation: spin 0.8s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (max-width: 768px) {
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+            .table-responsive { overflow-x: auto; }
+            .section-card { padding: 16px; }
+            .section-card h5 { flex-wrap: wrap; gap: 8px; }
+            .admin-header .container { flex-wrap: wrap; gap: 8px; }
+        }
+        @media (max-width: 575px) {
+            .stats-row { grid-template-columns: 1fr; }
+            .login-card { padding: 30px 20px; margin: 20px; }
+            .modal-dialog { margin: 10px; }
+            .modal-body { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Toast notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner-large"></div>
+        <p style="color: var(--navy); margin-top: 16px; font-weight: 600;">Loading...</p>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="loginScreen">
+        <div class="login-card">
+            <h2><i class="fas fa-fish me-2" style="color: var(--amber);"></i>Ollybee Farms</h2>
+            <p>Admin Dashboard Login</p>
+            <input type="password" class="form-control" id="adminPassword" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')login()">
+            <button class="btn-login" onclick="login()">Login</button>
+            <div class="login-error" id="loginError">Incorrect password. Try again.</div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard">
+        <div class="admin-header">
+            <div class="container d-flex justify-content-between align-items-center">
+                <h4><i class="fas fa-fish me-2" style="color: var(--amber);"></i>Admin Dashboard</h4>
+                <div>
+                    <a href="index.html" class="me-3"><i class="fas fa-home me-1"></i>Site</a>
+                    <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-1"></i>Logout</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="container py-4">
+            <!-- Stats -->
+            <div class="stats-row" id="statsRow">
+                <div class="stat-card"><div class="number" id="statVisits">0</div><div class="label">Total Visitors</div></div>
+                <div class="stat-card"><div class="number" id="statTodayVisits">0</div><div class="label">Today's Visitors</div></div>
+                <div class="stat-card"><div class="number" id="statMonthVisits">0</div><div class="label">This Month</div></div>
+                <div class="stat-card"><div class="number" id="statYearVisits">0</div><div class="label">This Year</div></div>
+            </div>
+
+            <div class="section-card">
+                <h5><i class="fas fa-chart-bar me-2" style="color: var(--amber);"></i> Overview</h5>
+                <div id="analyticsContent">
+                    <table class="table table-hover">
+                        <thead><tr><th>Page</th><th>Visits</th></tr></thead>
+                        <tbody id="analyticsBody"></tbody>
+                    </table>
+                    <div class="empty-state" id="analyticsEmpty">No visits recorded yet.</div>
+                </div>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-card"><div class="number" id="statContacts">0</div><div class="label">Contact Messages</div></div>
+                <div class="stat-card"><div class="number" id="statNews">0</div><div class="label">News Posts</div></div>
+                <div class="stat-card"><div class="number" id="statProducts">0</div><div class="label">Products</div></div>
+                <div class="stat-card"><div class="number" id="statFeeds">0</div><div class="label">Fish Feeds</div></div>
+                <div class="stat-card"><div class="number" id="statOrders">0</div><div class="label">Feed Orders</div></div>
+                <div class="stat-card"><div class="number" id="statSubs">0</div><div class="label">Newsletter Subscribers</div></div>
+            </div>
+
+            <!-- Products -->
+            <div class="section-card">
+                <h5><span><i class="fas fa-fish me-2" style="color: var(--amber);"></i>Fish Seeds & Fingerlings</span> <button class="btn btn-amber btn-sm" onclick="openCreateProduct()"><i class="fas fa-plus me-1"></i>Add Product</button></h5>
+                <div class="table-responsive">
+                    <table class="table table-hover" id="productsTable">
+                        <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Label</th><th>Active</th><th>Order</th><th>Actions</th></tr></thead>
+                        <tbody id="productsBody"></tbody>
+                    </table>
+                </div>
+                <div class="empty-state" id="productsEmpty">No products yet.</div>
+            </div>
+
+            <!-- Fish Feeds -->
+            <div class="section-card">
+                <h5><span><i class="fas fa-wheat-awn me-2" style="color: var(--amber);"></i>Fish Feeds by Brand</span> <button class="btn btn-amber btn-sm" onclick="openCreateFeed()"><i class="fas fa-plus me-1"></i>Add Feed</button></h5>
+                <div class="table-responsive">
+                    <table class="table table-hover" id="feedsTable">
+                        <thead><tr><th>Name</th><th>Brand</th><th>Size</th><th>Price</th><th>Label</th><th>Active</th><th>Order</th><th>Actions</th></tr></thead>
+                        <tbody id="feedsBody"></tbody>
+                    </table>
+                </div>
+                <div class="empty-state" id="feedsEmpty">No feed products yet.</div>
+            </div>
+
+            <!-- News Posts -->
+            <div class="section-card">
+                <h5><span><i class="fas fa-newspaper me-2" style="color: var(--amber);"></i>News Posts</span> <button class="btn btn-amber btn-sm" onclick="openCreatePost()"><i class="fas fa-plus me-1"></i>New Post</button></h5>
+                <div class="table-responsive">
+                    <table class="table table-hover" id="newsTable">
+                        <thead><tr><th>Title</th><th>Category</th><th>Published</th><th>Date</th><th>Video</th><th>Actions</th></tr></thead>
+                        <tbody id="newsBody"></tbody>
+                    </table>
+                </div>
+                <div class="empty-state" id="newsEmpty">No news posts yet.</div>
+            </div>
+
+            <!-- Contact Messages -->
+            <div class="section-card">
+                <h5><span><i class="fas fa-envelope me-2" style="color: var(--amber);"></i>Contact Messages</span></h5>
+                <div class="table-responsive">
+                    <table class="table table-hover" id="contactTable">
+                        <thead><tr><th>Date</th><th>Name</th><th>Email</th><th>Phone</th><th>Subject</th><th>Message</th><th>Status</th></tr></thead>
+                        <tbody id="contactBody"></tbody>
+                    </table>
+                </div>
+                <div class="empty-state" id="contactEmpty">No messages yet.</div>
+            </div>
+
+            <!-- Feed Orders -->
+            <div class="section-card">
+                <h5><span><i class="fas fa-truck me-2" style="color: var(--amber);"></i>Feed Orders</span></h5>
+                <div class="table-responsive">
+                    <table class="table table-hover" id="ordersTable">
+                        <thead><tr><th>Date</th><th>Name</th><th>Email</th><th>Phone</th><th>Location</th><th>Feed</th><th>Qty</th><th>Status</th><th>Action</th></tr></thead>
+                        <tbody id="ordersBody"></tbody>
+                    </table>
+                </div>
+                <div class="empty-state" id="ordersEmpty">No orders yet.</div>
+            </div>
+
+            <!-- Newsletter Subscribers -->
+            <div class="section-card">
+                <h5><span><i class="fas fa-envelope-open-text me-2" style="color: var(--amber);"></i>Newsletter Subscribers</span></h5>
+                <div class="table-responsive">
+                    <table class="table table-hover" id="subsTable">
+                        <thead><tr><th>Date</th><th>Email</th><th>Active</th></tr></thead>
+                        <tbody id="subsBody"></tbody>
+                    </table>
+                </div>
+                <div class="empty-state" id="subsEmpty">No subscribers yet.</div>
+            </div>
+
+            <!-- Testimonials / Reviews -->
+            <div class="section-card">
+                <h5><span><i class="fas fa-star me-2" style="color: var(--amber);"></i>Customer Reviews</span>
+                    <span class="badge bg-warning text-dark" id="pendingReviewBadge" style="display:none; font-size: 12px;">Pending: 0</span>
+                </h5>
+                <div class="table-responsive">
+                    <table class="table table-hover" id="reviewsTable">
+                        <thead><tr><th>Date</th><th>Name</th><th>Rating</th><th>Review</th><th>Status</th><th>Actions</th></tr></thead>
+                        <tbody id="reviewsBody"></tbody>
+                    </table>
+                </div>
+                <div class="empty-state" id="reviewsEmpty">No reviews yet.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create/Edit Post Modal -->
+    <div class="modal fade" id="postModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle"><i class="fas fa-edit me-2" style="color: var(--amber);"></i>Create News Post</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="postForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Title</label>
+                                <input type="text" class="form-control" id="postTitle" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Slug</label>
+                                <input type="text" class="form-control" id="postSlug" placeholder="auto-generated" required>
+                                <small class="text-muted">URL-friendly name (e.g., my-article-title)</small>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Category</label>
+                                <select class="form-control" id="postCategory" required>
+                                    <option value="Company News">Company News</option>
+                                    <option value="Products">Products</option>
+                                    <option value="Partnership">Partnership</option>
+                                    <option value="Guides">Guides</option>
+                                    <option value="Events">Events</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Author</label>
+                                <input type="text" class="form-control" id="postAuthor" value="Admin" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Excerpt (short summary)</label>
+                            <textarea class="form-control" id="postExcerpt" rows="2" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Content</label>
+                            <textarea class="form-control" id="postContent" rows="6" required></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Image</label>
+                                <input type="file" class="form-control" id="postImageFile" accept="image/*">
+                                <small class="text-muted">Upload an image (max 5MB). Will be stored on Convex.</small>
+                                <div id="imagePreview" class="mt-2" style="display:none;">
+                                    <img src="" alt="Preview" style="max-height:100px;border-radius:8px;border:1px solid #e5e7eb;">
+                                </div>
+                                <input type="hidden" id="postImage" value="">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Video URL (YouTube embed)</label>
+                                <input type="url" class="form-control" id="postVideo" placeholder="https://www.youtube.com/embed/...">
+                            </div>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input type="checkbox" class="form-check-input" id="postPublished" checked>
+                            <label class="form-check-label">Published</label>
+                        </div>
+                        <input type="hidden" id="editPostId">
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn-amber" onclick="savePost()" id="savePostBtn">Create Post</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Post Modal -->
+
+    <!-- Create/Edit Product Modal -->
+    <div class="modal fade" id="productModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="productModalTitle"><i class="fas fa-box me-2" style="color: var(--amber);"></i>Create Product</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="productForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Product Name</label>
+                                <input type="text" class="form-control" id="productName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Slug</label>
+                                <input type="text" class="form-control" id="productSlug" placeholder="auto-generated" required>
+                                <small class="text-muted">URL-friendly name</small>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Section</label>
+                                <select class="form-control" id="productSection" required>
+                                    <option value="fingerlings">Fish & Fingerlings</option>
+                                    <option value="feeds">Fish Feed</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Category</label>
+                                <select class="form-control" id="productCategory" required>
+                                    <option value="Clarias">Clarias</option>
+                                    <option value="Heterobranchus">Heterobranchus</option>
+                                    <option value="Hybrid">Hybrid</option>
+                                    <option value="Nile Tilapia">Nile Tilapia</option>
+                                    <option value="Red Belly Pacu">Red Belly Pacu</option>
+                                    <option value="Pangasius">Pangasius</option>
+                                    <option value="Common Carp">Common Carp</option>
+                                    <option value="Tilapia Mossambicus">Tilapia Mossambicus</option>
+                                    <option value="Heterotis">Heterotis</option>
+                                    <option value="Processed">Processed</option>
+                                    <option value="Fish Feed">Fish Feed</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Price (₦)</label>
+                                <input type="number" class="form-control" id="productPrice" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Price Label</label>
+                                <input type="text" class="form-control" id="productPriceLabel" placeholder="e.g., per fingerling" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="productDescription" rows="2" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Features (one per line)</label>
+                            <textarea class="form-control" id="productFeatures" rows="3" placeholder="Fast growing variety&#10;High feed conversion ratio&#10;Disease resistant"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Image</label>
+                                <input type="file" class="form-control" id="productImageFile" accept="image/*">
+                                <small class="text-muted">Upload product image</small>
+                                <div id="productImagePreview" class="mt-2" style="display:none;">
+                                    <img src="" alt="Preview" style="max-height:100px;border-radius:8px;border:1px solid #e5e7eb;">
+                                </div>
+                                <input type="hidden" id="productImage" value="">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label">Sort Order</label>
+                                <input type="number" class="form-control" id="productSortOrder" value="0">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label">Badge (optional)</label>
+                                <input type="text" class="form-control" id="productBadge" placeholder="e.g., Best Seller">
+                            </div>
+                            <div class="col-md-3 mb-3 d-flex align-items-center">
+                                <div class="form-check mt-4">
+                                    <input type="checkbox" class="form-check-input" id="productActive" checked>
+                                    <label class="form-check-label">Active</label>
+                                </div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="editProductId">
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn-amber" onclick="saveProduct()" id="saveProductBtn">Create Product</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Product Modal -->
+
+    <!-- Create/Edit Feed Modal -->
+    <div class="modal fade" id="feedModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="feedModalTitle"><i class="fas fa-wheat-awn me-2" style="color: var(--amber);"></i>Create Feed Product</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="feedForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Feed Name</label>
+                                <input type="text" class="form-control" id="feedName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Slug</label>
+                                <input type="text" class="form-control" id="feedSlug" placeholder="auto-generated" required>
+                                <small class="text-muted">URL-friendly name</small>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Brand</label>
+                                <input type="text" class="form-control" id="feedBrand" placeholder="e.g. Skretting, Olam Agri, Prime" list="brandSuggestions" required>
+                                <datalist id="brandSuggestions">
+                                    <option value="Skretting">
+                                    <option value="Olam Agri">
+                                    <option value="Prime">
+                                    <option value="ADM">
+                                    <option value="Aller Aqua">
+                                    <option value="Cargill">
+                                </datalist>
+                                <small class="text-muted">You can type any brand name - new brands are added automatically</small>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label">Price (₦) - optional</label>
+                                <input type="number" class="form-control" id="feedPrice" placeholder="Leave blank for 'Contact us'">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label">Price Label</label>
+                                <input type="text" class="form-control" id="feedPriceLabel" placeholder="e.g., per 50kg bag" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="feedDescription" rows="2" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Features (one per line)</label>
+                            <textarea class="form-control" id="feedFeatures" rows="3" placeholder="High protein (42%)&#10;Floating pellets&#10;Imported quality"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Image</label>
+                                <input type="file" class="form-control" id="feedImageFile" accept="image/*">
+                                <small class="text-muted">Upload feed product image</small>
+                                <div id="feedImagePreview" class="mt-2" style="display:none;">
+                                    <img src="" alt="Preview" style="max-height:100px;border-radius:8px;border:1px solid #e5e7eb;">
+                                </div>
+                                <input type="hidden" id="feedImage" value="">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Pellet Size (mm)</label>
+                                <input type="text" class="form-control" id="feedPelletSize" placeholder="e.g., 2mm - 4mm">
+                                <small class="text-muted">Indicate the pellet/crumble size range</small>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Badge (optional)</label>
+                                <input type="text" class="form-control" id="feedBadge" placeholder="e.g., Best Seller, New">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Sort Order</label>
+                                <input type="number" class="form-control" id="feedSortOrder" value="0">
+                            </div>
+                            <div class="col-md-4 mb-3 d-flex align-items-center">
+                                <div class="form-check mt-4">
+                                    <input type="checkbox" class="form-check-input" id="feedActive" checked>
+                                    <label class="form-check-label">Active</label>
+                                </div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="editFeedId">
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn-amber" onclick="saveFeed()" id="saveFeedBtn">Create Feed</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Feed Modal -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/convex-client.js"></script>
+    <script>
+        const ADMIN_PASSWORD = "ollybee2025";
+
+        // Toast notification helper
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast-notification ${type}`;
+            const icon = type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle';
+            const color = type === 'success' ? '#22c55e' : type === 'error' ? '#ef4444' : '#f5a623';
+            toast.innerHTML = `<i class="fas ${icon}" style="color:${color}"></i> ${message} <i class="fas fa-times close-toast" onclick="this.parentElement.remove()"></i>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 50);
+            setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 400); }, 4000);
+        }
+
+        function showLoading() { document.getElementById('loadingOverlay').classList.add('active'); }
+        function hideLoading() { document.getElementById('loadingOverlay').classList.remove('active'); }
+
+        function formatDate(ts) {
+            if (!ts) return '-';
+            const d = new Date(ts);
+            return d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+        }
+
+        // Login
+        function login() {
+            const pw = document.getElementById('adminPassword').value;
+            if (pw === ADMIN_PASSWORD) {
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('dashboard').style.display = 'block';
+                showToast('Welcome to the Admin Dashboard!', 'success');
+                loadDashboard();
+            } else {
+                document.getElementById('loginError').style.display = 'block';
+                document.getElementById('adminPassword').value = '';
+                setTimeout(() => document.getElementById('loginError').style.display = 'none', 3000);
+            }
+        }
+        function logout() {
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('loginScreen').style.display = 'flex';
+            document.getElementById('adminPassword').value = '';
+            document.getElementById('loginError').style.display = 'none';
+            showToast('Logged out successfully');
+        }
+
+        // Load dashboard
+        async function loadDashboard() {
+            showLoading();
+            try {
+                const [contacts, news, orders, subs, analytics, reviews] = await Promise.all([
+                    convexQuery("functions/contact.js:listAll"),
+                    convexQuery("functions/news.js:listPublished"),
+                    convexQuery("functions/orders.js:listAll"),
+                    convexQuery("functions/newsletter.js:listAll"),
+                    convexQuery("functions/analytics.js:getStats"),
+                    convexQuery("functions/testimonials.js:listAll"),
+                ]);
+                
+                document.getElementById('statContacts').textContent = contacts?.length || 0;
+                document.getElementById('statNews').textContent = news?.length || 0;
+                document.getElementById('statOrders').textContent = orders?.length || 0;
+                document.getElementById('statSubs').textContent = subs?.length || 0;
+                document.getElementById('statVisits').textContent = analytics?.total || 0;
+                document.getElementById('statTodayVisits').textContent = analytics?.today || 0;
+                document.getElementById('statMonthVisits').textContent = analytics?.month || 0;
+                document.getElementById('statYearVisits').textContent = analytics?.year || 0;
+
+                // Load products and feeds separately
+                const [products, feeds] = await Promise.all([
+                    convexQuery("functions/products.js:listAll"),
+                    convexQuery("functions/feeds.js:listAll")
+                ]);
+                document.getElementById('statProducts').textContent = products?.length || 0;
+                document.getElementById('statFeeds').textContent = feeds?.length || 0;
+
+                renderContacts(contacts || []);
+                renderNews(news || []);
+                renderProducts(products || []);
+                renderFeeds(feeds || []);
+                renderOrders(orders || []);
+                renderSubs(subs || []);
+                renderReviews(reviews || []);
+                renderAnalytics(analytics || {});
+                hideLoading();
+            } catch(e) {
+                hideLoading();
+                showToast('Failed to load dashboard: ' + e.message, 'error');
+                console.error("Failed to load dashboard:", e);
+            }
+        }
+
+        // Render contacts
+        function renderContacts(contacts) {
+            const tbody = document.getElementById('contactBody');
+            const empty = document.getElementById('contactEmpty');
+            if (contacts.length === 0) {
+                tbody.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+            empty.style.display = 'none';
+            tbody.innerHTML = contacts.map(c => `
+                <tr class="${c.read?'':'fw-bold'}" style="${c.read?'':'background:#fefce8;'}">
+                    <td class="text-nowrap">${formatDate(c.created_at)}</td>
+                    <td>${c.name}</td>
+                    <td>${c.email}</td>
+                    <td>${c.phone||'-'}</td>
+                    <td>${c.subject}</td>
+                    <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;" 
+                        title="${c.message}" onclick="alert('${c.message.replace(/'/g,"\\'").replace(/"/g,'&quot;')}')">${c.message}</td>
+                    <td>
+                        <span class="badge ${c.read?'badge-read':'badge-unread'}">${c.read?'Read':'Unread'}</span>
+                        ${!c.read ? `<button class="btn btn-sm btn-outline-success ms-1" onclick="markRead('${c._id}')" title="Mark as read"><i class="fas fa-check"></i></button>` : ''}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Mark contact as read
+        async function markRead(id) {
+            try {
+                await convexMutation("functions/contact.js:markRead", { id });
+                showToast('Message marked as read');
+                loadDashboard();
+            } catch(e) {
+                showToast('Failed to update', 'error');
+            }
+        }
+
+        // Render news
+        function renderNews(posts) {
+            const tbody = document.getElementById('newsBody');
+            const empty = document.getElementById('newsEmpty');
+            if (posts.length === 0) {
+                tbody.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+            empty.style.display = 'none';
+            tbody.innerHTML = posts.map(p => `
+                <tr>
+                    <td>${p.title}</td>
+                    <td><span class="badge" style="background:var(--amber);color:var(--navy)">${p.category}</span></td>
+                    <td>${p.published?'<span class="badge badge-read">Yes</span>':'<span class="badge badge-unread">No</span>'}</td>
+                    <td class="text-nowrap">${formatDate(p.created_at)}</td>
+                    <td>${p.video_url?'<i class="fas fa-check" style="color:#22c55e"></i>':'<i class="fas fa-times" style="color:#ef4444"></i>'}</td>
+                    <td class="text-nowrap">
+                        <button class="btn btn-sm btn-outline-primary me-1" onclick="editPost('${p._id}')"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deletePost('${p._id}','${p.title}')"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Render orders
+        function renderOrders(orders) {
+            const tbody = document.getElementById('ordersBody');
+            const empty = document.getElementById('ordersEmpty');
+            if (orders.length === 0) {
+                tbody.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+            empty.style.display = 'none';
+            tbody.innerHTML = orders.map(o => `
+                <tr>
+                    <td class="text-nowrap">${formatDate(o.created_at)}</td>
+                    <td>${o.name}</td>
+                    <td>${o.email}</td>
+                    <td>${o.phone}</td>
+                    <td>${o.farm_location}</td>
+                    <td>${o.feed_brand}</td>
+                    <td>${o.quantity}</td>
+                    <td><span class="badge ${o.status==='pending'?'badge-pending':o.status==='processing'?'badge-processing':'badge-delivered'}">${o.status}</span></td>
+                    <td>
+                        <select class="form-select form-select-sm" onchange="updateOrderStatus('${o._id}',this.value)" style="width:auto;display:inline-block;">
+                            <option value="pending" ${o.status==='pending'?'selected':''}>Pending</option>
+                            <option value="processing" ${o.status==='processing'?'selected':''}>Processing</option>
+                            <option value="delivered" ${o.status==='delivered'?'selected':''}>Delivered</option>
+                        </select>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Render subscribers
+        function renderSubs(subs) {
+            const tbody = document.getElementById('subsBody');
+            const empty = document.getElementById('subsEmpty');
+            if (subs.length === 0) {
+                tbody.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+            empty.style.display = 'none';
+            tbody.innerHTML = subs.map(s => `
+                <tr>
+                    <td class="text-nowrap">${formatDate(s.created_at)}</td>
+                    <td>${s.email}</td>
+                    <td>${s.active?'<span class="badge badge-read">Active</span>':'<span class="badge badge-unread">Inactive</span>'}</td>
+                </tr>
+            `).join('');
+        }
+
+        // Render reviews
+        function renderReviews(reviews) {
+            const tbody = document.getElementById('reviewsBody');
+            const empty = document.getElementById('reviewsEmpty');
+            const badge = document.getElementById('pendingReviewBadge');
+            if (reviews.length === 0) {
+                tbody.innerHTML = '';
+                empty.style.display = 'block';
+                badge.style.display = 'none';
+                return;
+            }
+            empty.style.display = 'none';
+            const pending = reviews.filter(r => !r.approved).length;
+            if (pending > 0) {
+                badge.style.display = 'inline-block';
+                badge.textContent = pending;
+            } else {
+                badge.style.display = 'none';
+            }
+            tbody.innerHTML = reviews.map(r => {
+                const stars = Array(5).fill().map((_,i) => `<i class="${i<r.rating?'fas':'far'} fa-star" style="color:var(--amber);font-size:12px;"></i>`).join('');
+                const date = new Date(r.created_at).toLocaleDateString();
+                return `<tr>
+                    <td>${date}</td>
+                    <td>${r.name}</td>
+                    <td>${stars}</td>
+                    <td style="max-width:250px;white-space:normal;">"${r.message.substring(0,80)}${r.message.length>80?'...':''}"</td>
+                    <td>${r.approved?'<span class="badge badge-read">Approved</span>':'<span class="badge badge-unread">Pending</span>'}</td>
+                    <td class="text-nowrap">
+                        ${!r.approved?`<button class="btn btn-sm btn-outline-success me-1" onclick="approveReview('${r._id}')"><i class="fas fa-check"></i></button>`:''}
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteReview('${r._id}','${r.name}')"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        async function approveReview(id) {
+            try {
+                await convexMutation("functions/testimonials.js:setApproved", { id, approved: true });
+                showToast('Review approved!');
+                loadDashboard();
+            } catch(e) {
+                showToast('Failed to approve', 'error');
+            }
+        }
+
+        async function deleteReview(id, name) {
+            if (!confirm(`Delete review from "${name}"?`)) return;
+            try {
+                await convexMutation("functions/testimonials.js:remove", { id });
+                showToast('Review deleted');
+                loadDashboard();
+            } catch(e) {
+                showToast('Failed to delete', 'error');
+            }
+        }
+
+        // Render analytics
+        function renderAnalytics(data) {
+            const content = document.getElementById('analyticsContent');
+            const empty = document.getElementById('analyticsEmpty');
+            if (!data || !data.total) {
+                empty.style.display = 'block';
+                if (content) content.style.display = 'none';
+                return;
+            }
+            empty.style.display = 'none';
+            // Page-level breakdown removed - analytics now counts unique visitors per day
+        }
+
+        // Update order status
+        async function updateOrderStatus(id, status) {
+            try {
+                await convexMutation("functions/orders.js:updateStatus", { id, status });
+                showToast(`Order status updated to "${status}"`);
+            } catch(e) {
+                showToast('Failed to update order status', 'error');
+            }
+        }
+
+        // Create post modal
+        function openCreatePost() {
+            document.getElementById('modalTitle').textContent = 'Create News Post';
+            document.getElementById('savePostBtn').textContent = 'Create Post';
+            document.getElementById('postForm').reset();
+            document.getElementById('editPostId').value = '';
+            document.getElementById('postPublished').checked = true;
+            new bootstrap.Modal(document.getElementById('postModal')).show();
+        }
+
+        // Image upload preview
+        document.getElementById('postImageFile').addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('imagePreview').style.display = 'block';
+                    document.querySelector('#imagePreview img').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Auto-generate slug from title
+        document.getElementById('postTitle').addEventListener('input', function() {
+            const slugInput = document.getElementById('postSlug');
+            if (!slugInput.dataset.manuallyEdited) {
+                slugInput.value = this.value.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+            }
+        });
+        document.getElementById('postSlug').addEventListener('input', function() {
+            this.dataset.manuallyEdited = 'true';
+        });
+
+        // Save post
+        async function savePost() {
+            const btn = document.getElementById('savePostBtn');
+            btn.disabled = true;
+            const origText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Preparing...';
+
+            const data = {
+                title: document.getElementById('postTitle').value,
+                slug: document.getElementById('postSlug').value,
+                category: document.getElementById('postCategory').value,
+                author: document.getElementById('postAuthor').value,
+                excerpt: document.getElementById('postExcerpt').value,
+                content: document.getElementById('postContent').value,
+                published: document.getElementById('postPublished').checked,
+            };
+
+            // Upload image if a file is selected
+            const fileInput = document.getElementById('postImageFile');
+            if (fileInput.files && fileInput.files.length > 0) {
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Uploading image...';
+                try {
+                    // Get upload URL from Convex
+                    const uploadUrl = await convexMutation("functions/storage.js:generateUploadUrl");
+                    
+                    // Upload the file
+                    const file = fileInput.files[0];
+                    const uploadResponse = await fetch(uploadUrl, {
+                        method: "POST",
+                        headers: { "Content-Type": file.type },
+                        body: file,
+                    });
+                    const uploadResult = await uploadResponse.json();
+                    // Convex returns the storage ID as a string directly
+                    const storageId = typeof uploadResult === 'string' ? uploadResult : uploadResult.storageId;
+                    
+                    // Use storage.getUrl to get a proper public URL
+                    const imageUrl = await convexQuery("functions/storage.js:getStorageUrl", { storageId });
+                    data.image_url = imageUrl;
+                } catch(e) {
+                    showToast('Failed to upload image: ' + e.message, 'error');
+                    btn.disabled = false;
+                    btn.innerHTML = 'Create Post';
+                    return;
+                }
+            }
+
+            const vid = document.getElementById('postVideo').value;
+            if (vid) data.video_url = vid;
+
+            const editId = document.getElementById('editPostId').value;
+
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Saving...';
+            try {
+                if (editId) {
+                    await convexMutation("functions/news.js:patch", { id: editId, ...data });
+                    showToast('Post updated successfully!');
+                } else {
+                    await convexMutation("functions/news.js:create", data);
+                    showToast('Post created successfully!');
+                }
+
+                btn.innerHTML = '<i class="fas fa-check me-2"></i>Saved!';
+                btn.style.background = '#22c55e';
+                setTimeout(() => {
+                    bootstrap.Modal.getInstance(document.getElementById('postModal')).hide();
+                    btn.disabled = false;
+                    btn.innerHTML = editId ? 'Update Post' : 'Create Post';
+                    btn.style.background = '';
+                    loadDashboard();
+                }, 1000);
+            } catch(e) {
+                btn.innerHTML = '<i class="fas fa-times me-2"></i>Error';
+                btn.style.background = '#ef4444';
+                showToast('Failed to save post: ' + e.message, 'error');
+                setTimeout(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = editId ? 'Update Post' : 'Create Post';
+                    btn.style.background = '';
+                }, 2000);
+            }
+        }
+
+        // Edit post
+        async function editPost(id) {
+            try {
+                showLoading();
+                const posts = await convexQuery("functions/news.js:listPublished");
+                const post = posts.find(p => p._id === id);
+                if (!post) {
+                    hideLoading();
+                    showToast('Post not found', 'error');
+                    return;
+                }
+
+                document.getElementById('modalTitle').textContent = 'Edit News Post';
+                document.getElementById('savePostBtn').textContent = 'Update Post';
+                document.getElementById('editPostId').value = id;
+                document.getElementById('postTitle').value = post.title || '';
+                document.getElementById('postSlug').value = post.slug || '';
+                document.getElementById('postCategory').value = post.category || '';
+                document.getElementById('postAuthor').value = post.author || 'Admin';
+                document.getElementById('postExcerpt').value = post.excerpt || '';
+                document.getElementById('postContent').value = post.content || '';
+                document.getElementById('postImage').value = post.image_url || '';
+                document.getElementById('postVideo').value = post.video_url || '';
+                document.getElementById('postPublished').checked = post.published !== false;
+                document.getElementById('postSlug').dataset.manuallyEdited = 'true';
+                
+                // Reset file input
+                document.getElementById('postImageFile').value = '';
+                // Show existing image preview
+                if (post.image_url) {
+                    document.getElementById('imagePreview').style.display = 'block';
+                    document.querySelector('#imagePreview img').src = post.image_url;
+                } else {
+                    document.getElementById('imagePreview').style.display = 'none';
+                }
+                
+                hideLoading();
+
+                new bootstrap.Modal(document.getElementById('postModal')).show();
+            } catch(e) {
+                hideLoading();
+                showToast('Failed to load post for editing', 'error');
+                console.error("Edit error:", e);
+            }
+        }
+
+        // Delete post
+        async function deletePost(id, title) {
+            if (!confirm(`Delete "${title}"? This cannot be undone.`)) return;
+            try {
+                showLoading();
+                await convexMutation("functions/news.js:remove", { id });
+                showToast(`"${title}" deleted successfully`);
+                loadDashboard();
+            } catch(e) {
+                hideLoading();
+                showToast('Failed to delete post', 'error');
+                console.error("Delete error:", e);
+            }
+        }
+
+        // Render products
+        function renderProducts(products) {
+            const tbody = document.getElementById('productsBody');
+            const empty = document.getElementById('productsEmpty');
+            if (products.length === 0) {
+                tbody.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+            empty.style.display = 'none';
+            products.sort((a,b) => (a.sortOrder||0) - (b.sortOrder||0));
+            tbody.innerHTML = products.map(p => `
+                <tr>
+                    <td>${p.name}</td>
+                    <td><span class="badge" style="background:var(--amber);color:var(--navy)">${p.category}</span></td>
+                    <td><strong>₦${p.price.toLocaleString()}</strong></td>
+                    <td>${p.priceLabel}</td>
+                    <td>${p.active?'<span class="badge badge-read">Active</span>':'<span class="badge badge-unread">Hidden</span>'}</td>
+                    <td>${p.sortOrder||0}</td>
+                    <td class="text-nowrap">
+                        <button class="btn btn-sm btn-outline-primary me-1" onclick="editProduct('${p._id}')"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteProduct('${p._id}','${p.name}')"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Product functions
+        function openCreateProduct() {
+            document.getElementById('productModalTitle').textContent = 'Create Product';
+            document.getElementById('saveProductBtn').textContent = 'Create Product';
+            document.getElementById('productForm').reset();
+            document.getElementById('editProductId').value = '';
+            document.getElementById('productSection').value = 'fingerlings';
+            document.getElementById('productActive').checked = true;
+            document.getElementById('productSortOrder').value = 0;
+            document.getElementById('productBadge').value = '';
+            document.getElementById('productImagePreview').style.display = 'none';
+            new bootstrap.Modal(document.getElementById('productModal')).show();
+        }
+
+        document.getElementById('productImageFile').addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('productImagePreview').style.display = 'block';
+                    document.querySelector('#productImagePreview img').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.getElementById('productName').addEventListener('input', function() {
+            const slugInput = document.getElementById('productSlug');
+            if (!slugInput.dataset.manuallyEdited) {
+                slugInput.value = this.value.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+            }
+        });
+        document.getElementById('productSlug').addEventListener('input', function() {
+            this.dataset.manuallyEdited = 'true';
+        });
+
+        async function saveProduct() {
+            const btn = document.getElementById('saveProductBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Saving...';
+
+            const features = document.getElementById('productFeatures').value
+                .split('\n')
+                .map(f => f.trim())
+                .filter(f => f.length > 0);
+
+            const data = {
+                name: document.getElementById('productName').value,
+                slug: document.getElementById('productSlug').value,
+                section: document.getElementById('productSection').value,
+                category: document.getElementById('productCategory').value,
+                description: document.getElementById('productDescription').value,
+                price: parseFloat(document.getElementById('productPrice').value),
+                priceLabel: document.getElementById('productPriceLabel').value,
+                features: features,
+                badge: document.getElementById('productBadge').value || undefined,
+                active: document.getElementById('productActive').checked,
+                sortOrder: parseInt(document.getElementById('productSortOrder').value) || 0,
+            };
+
+            // Upload image if selected
+            const fileInput = document.getElementById('productImageFile');
+            if (fileInput.files && fileInput.files.length > 0) {
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Uploading image...';
+                try {
+                    const uploadUrl = await convexMutation("functions/storage.js:generateUploadUrl");
+                    const file = fileInput.files[0];
+                    const uploadResponse = await fetch(uploadUrl, {
+                        method: "POST",
+                        headers: { "Content-Type": file.type },
+                        body: file,
+                    });
+                    const uploadResult = await uploadResponse.json();
+                    const storageId = typeof uploadResult === 'string' ? uploadResult : uploadResult.storageId;
+                    const imageUrl = await convexQuery("functions/storage.js:getStorageUrl", { storageId });
+                    data.image_url = imageUrl;
+                } catch(e) {
+                    showToast('Failed to upload image: ' + e.message, 'error');
+                    btn.disabled = false;
+                    btn.innerHTML = 'Create Product';
+                    return;
+                }
+            }
+
+            const editId = document.getElementById('editProductId').value;
+
+            try {
+                if (editId) {
+                    await convexMutation("functions/products.js:patch", { id: editId, ...data });
+                    showToast('Product updated successfully!');
+                } else {
+                    await convexMutation("functions/products.js:create", data);
+                    showToast('Product created successfully!');
+                }
+
+                btn.innerHTML = '<i class="fas fa-check me-2"></i>Saved!';
+                btn.style.background = '#22c55e';
+                setTimeout(() => {
+                    bootstrap.Modal.getInstance(document.getElementById('productModal')).hide();
+                    btn.disabled = false;
+                    btn.innerHTML = editId ? 'Update Product' : 'Create Product';
+                    btn.style.background = '';
+                    loadDashboard();
+                }, 1000);
+            } catch(e) {
+                btn.innerHTML = '<i class="fas fa-times me-2"></i>Error';
+                btn.style.background = '#ef4444';
+                showToast('Failed to save product: ' + e.message, 'error');
+                setTimeout(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = editId ? 'Update Product' : 'Create Product';
+                    btn.style.background = '';
+                }, 2000);
+            }
+        }
+
+        async function editProduct(id) {
+            try {
+                showLoading();
+                const products = await convexQuery("functions/products.js:listAll");
+                const product = products.find(p => p._id === id);
+                if (!product) {
+                    hideLoading();
+                    showToast('Product not found', 'error');
+                    return;
+                }
+
+                document.getElementById('productModalTitle').textContent = 'Edit Product';
+                document.getElementById('saveProductBtn').textContent = 'Update Product';
+                document.getElementById('editProductId').value = id;
+                document.getElementById('productName').value = product.name || '';
+                document.getElementById('productSlug').value = product.slug || '';
+                document.getElementById('productSection').value = product.section || 'fingerlings';
+                document.getElementById('productCategory').value = product.category || '';
+                document.getElementById('productDescription').value = product.description || '';
+                document.getElementById('productPrice').value = product.price || 0;
+                document.getElementById('productPriceLabel').value = product.priceLabel || '';
+                document.getElementById('productFeatures').value = (product.features || []).join('\n');
+                document.getElementById('productSortOrder').value = product.sortOrder || 0;
+                document.getElementById('productBadge').value = product.badge || '';
+                document.getElementById('productActive').checked = product.active !== false;
+                document.getElementById('productSlug').dataset.manuallyEdited = 'true';
+                document.getElementById('productImageFile').value = '';
+                if (product.image_url) {
+                    document.getElementById('productImagePreview').style.display = 'block';
+                    document.querySelector('#productImagePreview img').src = product.image_url;
+                } else {
+                    document.getElementById('productImagePreview').style.display = 'none';
+                }
+                
+                hideLoading();
+                new bootstrap.Modal(document.getElementById('productModal')).show();
+            } catch(e) {
+                hideLoading();
+                showToast('Failed to load product', 'error');
+            }
+        }
+
+        async function deleteProduct(id, name) {
+            if (!confirm(`Delete "${name}"? This cannot be undone.`)) return;
+            try {
+                showLoading();
+                await convexMutation("functions/products.js:remove", { id });
+                showToast(`"${name}" deleted`);
+                loadDashboard();
+            } catch(e) {
+                hideLoading();
+                showToast('Failed to delete product', 'error');
+            }
+        }
+
+        // Render feeds
+        function renderFeeds(feeds) {
+            const tbody = document.getElementById('feedsBody');
+            const empty = document.getElementById('feedsEmpty');
+            if (feeds.length === 0) {
+                tbody.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+            empty.style.display = 'none';
+            feeds.sort((a,b) => (a.sortOrder||0) - (b.sortOrder||0));
+            tbody.innerHTML = feeds.map(f => `
+                <tr>
+                    <td>${f.name}</td>
+                    <td><span class="badge" style="background:var(--navy);color:var(--amber)">${f.brand}</span></td>
+                    <td>${f.pellet_size || '-'}</td>
+                    <td>${f.price ? '₦'+f.price.toLocaleString() : '-'}</td>
+                    <td>${f.priceLabel}</td>
+                    <td>${f.active?'<span class="badge badge-read">Active</span>':'<span class="badge badge-unread">Hidden</span>'}</td>
+                    <td>${f.sortOrder||0}</td>
+                    <td class="text-nowrap">
+                        <button class="btn btn-sm btn-outline-primary me-1" onclick="editFeed('${f._id}')"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteFeed('${f._id}','${f.name}')"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Feed functions
+        function openCreateFeed() {
+            document.getElementById('feedModalTitle').textContent = 'Create Feed Product';
+            document.getElementById('saveFeedBtn').textContent = 'Create Feed';
+            document.getElementById('feedForm').reset();
+            document.getElementById('editFeedId').value = '';
+            document.getElementById('feedActive').checked = true;
+            document.getElementById('feedSortOrder').value = 0;
+            new bootstrap.Modal(document.getElementById('feedModal')).show();
+        }
+
+        document.getElementById('feedName').addEventListener('input', function() {
+            const slugInput = document.getElementById('feedSlug');
+            if (!slugInput.dataset.manuallyEdited) {
+                slugInput.value = this.value.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+            }
+        });
+        document.getElementById('feedSlug').addEventListener('input', function() {
+            this.dataset.manuallyEdited = 'true';
+        });
+
+        document.getElementById('feedImageFile').addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('feedImagePreview').style.display = 'block';
+                    document.querySelector('#feedImagePreview img').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        async function saveFeed() {
+            const btn = document.getElementById('saveFeedBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Saving...';
+
+            const features = document.getElementById('feedFeatures').value
+                .split('\n').map(f => f.trim()).filter(f => f.length > 0);
+
+            const priceVal = document.getElementById('feedPrice').value;
+            const data = {
+                name: document.getElementById('feedName').value,
+                slug: document.getElementById('feedSlug').value,
+                brand: document.getElementById('feedBrand').value,
+                description: document.getElementById('feedDescription').value,
+                price: priceVal ? parseFloat(priceVal) : undefined,
+                priceLabel: document.getElementById('feedPriceLabel').value,
+                features: features,
+                pellet_size: document.getElementById('feedPelletSize').value || undefined,
+                badge: document.getElementById('feedBadge').value || undefined,
+                active: document.getElementById('feedActive').checked,
+                sortOrder: parseInt(document.getElementById('feedSortOrder').value) || 0,
+            };
+
+            const editId = document.getElementById('editFeedId').value;
+
+            // Upload image if selected
+            const fileInput = document.getElementById('feedImageFile');
+            if (fileInput.files && fileInput.files.length > 0) {
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Uploading image...';
+                try {
+                    const uploadUrl = await convexMutation("functions/storage.js:generateUploadUrl");
+                    const file = fileInput.files[0];
+                    const uploadResponse = await fetch(uploadUrl, {
+                        method: "POST",
+                        headers: { "Content-Type": file.type },
+                        body: file,
+                    });
+                    const uploadResult = await uploadResponse.json();
+                    const storageId = typeof uploadResult === 'string' ? uploadResult : uploadResult.storageId;
+                    const imageUrl = await convexQuery("functions/storage.js:getStorageUrl", { storageId });
+                    data.logo_url = imageUrl;
+                } catch(e) {
+                    showToast('Failed to upload image: ' + e.message, 'error');
+                    btn.disabled = false;
+                    btn.innerHTML = 'Create Feed';
+                    return;
+                }
+            }
+
+            try {
+                if (editId) {
+                    await convexMutation("functions/feeds.js:patch", { id: editId, ...data });
+                    showToast('Feed updated successfully!');
+                } else {
+                    await convexMutation("functions/feeds.js:create", data);
+                    showToast('Feed created successfully!');
+                }
+                btn.innerHTML = '<i class="fas fa-check me-2"></i>Saved!';
+                btn.style.background = '#22c55e';
+                setTimeout(() => {
+                    bootstrap.Modal.getInstance(document.getElementById('feedModal')).hide();
+                    btn.disabled = false;
+                    btn.innerHTML = editId ? 'Update Feed' : 'Create Feed';
+                    btn.style.background = '';
+                    loadDashboard();
+                }, 1000);
+            } catch(e) {
+                btn.innerHTML = '<i class="fas fa-times me-2"></i>Error';
+                btn.style.background = '#ef4444';
+                showToast('Failed to save feed: ' + e.message, 'error');
+                setTimeout(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = editId ? 'Update Feed' : 'Create Feed';
+                    btn.style.background = '';
+                }, 2000);
+            }
+        }
+
+        async function editFeed(id) {
+            try {
+                showLoading();
+                const feeds = await convexQuery("functions/feeds.js:listAll");
+                const feed = feeds.find(f => f._id === id);
+                if (!feed) { hideLoading(); showToast('Feed not found', 'error'); return; }
+
+                document.getElementById('feedModalTitle').textContent = 'Edit Feed Product';
+                document.getElementById('saveFeedBtn').textContent = 'Update Feed';
+                document.getElementById('editFeedId').value = id;
+                document.getElementById('feedName').value = feed.name || '';
+                document.getElementById('feedSlug').value = feed.slug || '';
+                document.getElementById('feedBrand').value = feed.brand || '';
+                document.getElementById('feedDescription').value = feed.description || '';
+                document.getElementById('feedPrice').value = feed.price || '';
+                document.getElementById('feedPriceLabel').value = feed.priceLabel || '';
+                document.getElementById('feedFeatures').value = (feed.features || []).join('\n');
+                document.getElementById('feedPelletSize').value = feed.pellet_size || '';
+                document.getElementById('feedBadge').value = feed.badge || '';
+                document.getElementById('feedSortOrder').value = feed.sortOrder || 0;
+                document.getElementById('feedActive').checked = feed.active !== false;
+                document.getElementById('feedSlug').dataset.manuallyEdited = 'true';
+                document.getElementById('feedImageFile').value = '';
+                if (feed.logo_url) {
+                    document.getElementById('feedImagePreview').style.display = 'block';
+                    document.querySelector('#feedImagePreview img').src = feed.logo_url;
+                } else {
+                    document.getElementById('feedImagePreview').style.display = 'none';
+                }
+
+                hideLoading();
+                new bootstrap.Modal(document.getElementById('feedModal')).show();
+            } catch(e) {
+                hideLoading();
+                showToast('Failed to load feed', 'error');
+            }
+        }
+
+        async function deleteFeed(id, name) {
+            if (!confirm(`Delete "${name}"? This cannot be undone.`)) return;
+            try {
+                showLoading();
+                await convexMutation("functions/feeds.js:remove", { id });
+                showToast(`"${name}" deleted`);
+                loadDashboard();
+            } catch(e) {
+                hideLoading();
+                showToast('Failed to delete feed', 'error');
+            }
+        }
+
+        // Auto-refresh every 30 seconds
+        setInterval(() => {
+            if (document.getElementById('dashboard').style.display !== 'none') {
+                loadDashboard();
+            }
+        }, 30000);
+    </script>
+</body>
+</html>

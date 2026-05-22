@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products — Ollybee Farms</title>
+    <meta name="description" content="Premium fish products from Ollybee Farms. Live fingerlings, juveniles, smoked fish, and fresh table-size fish delivered across Nigeria.">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ollybeefarms.com/products.html">
+    <meta property="og:title" content="Products — Ollybee Farms">
+    <meta property="og:description" content="Premium fish seeds, fingerlings, juveniles, and processed fish from Nigeria's trusted hatchery.">
+    <meta property="og:image" content="https://ollybeefarms.com/images/cat%20fish%20fingerlings.jpg">
+    <link rel="canonical" href="https://ollybeefarms.com/products.html">
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --navy: #0d1f4e;
+            --navy-dark: #0a3060;
+            --navy-darker: #091535;
+            --amber: #f5a623;
+            --amber-dark: #e09513;
+            --aqua: #00b4d8;
+            --white: #ffffff;
+            --light-bg: #f0f4ff;
+            --dark-text: #111111;
+            --gray: #6b7280;
+            --mid-gray: #6b7280;
+            --nav-bg: #ffffff;
+            --footer-bg: #ffffff;
+            --font-heading: 'Exo 2', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            color: var(--dark-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: 75px;
+        }
+        @media (max-width: 575.98px) {
+            body {
+                padding-top: 65px;
+            }
+        }
+        h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); font-weight: 700; }
+        
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            min-height: 80px;
+            padding-top: 12px;
+            padding-bottom: 12px;
+            align-items: center;
+            transition: all 0.3s ease;
+            background: #ffffff;
+            box-shadow: 0 2px 15px rgba(13,31,78,0.08);
+        }
+        .navbar.scrolled {
+            background: #ffffff;
+            box-shadow: 0 2px 20px rgba(13,31,78,0.12);
+        }
+        .navbar-logo { height: 50px; width: auto; max-width: none !important; display: block; object-fit: contain; }
+        .navbar-brand { padding-top: 0; padding-bottom: 0; display: flex; align-items: center; line-height: 1; }
+        .nav-link { color: var(--navy) !important; font-weight: 600; margin: 0 12px; position: relative; padding: 8px 0 !important; }
+        .nav-link:hover, .nav-link.active { color: var(--amber) !important; }
+        .navbar-nav .dropdown-toggle::after { border-top-color: var(--navy); }
+        .navbar-toggler { border-color: rgba(13,31,78,0.3); }
+        .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%230d1f4e' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e"); }
+        .btn-cta-nav {
+            background: var(--amber);
+            color: var(--navy);
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .btn-cta-nav:hover { background: var(--amber-dark); transform: translateY(-2px); }
+        
+        /* Page Hero */
+        .page-hero {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+            padding: 160px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .page-hero-content { position: relative; z-index: 1; text-align: center; }
+        .page-hero h1 { color: var(--white); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; margin-bottom: 16px; }
+        .page-hero h1 span { color: var(--amber); }
+        .breadcrumb-nav { color: rgba(255,255,255,0.7); }
+        .breadcrumb-nav a { color: var(--white); text-decoration: none; }
+        .breadcrumb-nav a:hover { color: var(--amber); }
+        
+        /* Sections */
+        .section-padding { padding: 90px 0; }
+        @media (max-width: 991.98px) {
+            .section-padding { padding: 70px 0; }
+        }
+        @media (max-width: 767.98px) {
+            .section-padding { padding: 55px 0; }
+        }
+        @media (max-width: 575.98px) {
+            .section-padding { padding: 40px 0; }
+        }
+        .section-eyebrow { color: var(--amber); text-transform: uppercase; letter-spacing: 3px; font-weight: 500; font-size: 14px; margin-bottom: 10px; display: block; }
+        .section-title { font-size: clamp(2rem, 4vw, 3rem); color: var(--navy); margin-bottom: 15px; }
+        .section-title strong { color: var(--amber); }
+        .section-divider { width: 60px; height: 4px; background: var(--amber); margin: 0 auto 40px; }
+        
+        /* Product Categories */
+        .products-section { background: var(--light-bg); }
+        .product-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,0.12); }
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 10;
+        }
+        .badge-bestseller { background: var(--amber); color: var(--navy); }
+        .badge-new { background: var(--aqua); color: var(--white); }
+        .product-image { height: 220px; overflow: hidden; position: relative; }
+        .product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+        .product-card:hover .product-image img { transform: scale(1.05); }
+        .product-content { padding: 28px; }
+        .product-content h3 { color: var(--navy); font-size: 1.35rem; margin-bottom: 12px; }
+        .product-content p { color: var(--gray); font-size: 14px; line-height: 1.7; margin-bottom: 16px; }
+        .product-features { list-style: none; padding: 0; margin: 0 0 20px; }
+        .product-features li { color: var(--gray); font-size: 13px; margin-bottom: 6px; display: flex; align-items: center; }
+        .product-features li i { color: var(--amber); margin-right: 10px; width: 16px; }
+        .product-price {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 16px;
+        }
+        .product-price span { font-size: 14px; font-weight: 400; color: var(--gray); }
+        .btn-primary {
+            background: var(--amber);
+            color: var(--navy);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            border: none;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-align: center;
+        }
+        .btn-primary:hover { background: var(--amber-dark); color: var(--navy); }
+        
+        /* Live Fish Section */
+        .live-fish-section { background: var(--white); }
+        .size-table {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+        .size-table table { width: 100%; margin: 0; }
+        .size-table th {
+            background: var(--navy);
+            color: var(--white);
+            padding: 16px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .size-table td {
+            padding: 16px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+        .size-table tr:last-child td { border-bottom: none; }
+        .size-table tr:hover { background: var(--light-bg); }
+        
+        /* Smoked Fish Section */
+        .smoked-section { background: var(--navy); }
+        .smoked-section .section-title { color: var(--white); }
+        .smoked-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .smoked-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
+        .smoked-image { height: 200px; overflow: hidden; }
+        .smoked-image img { width: 100%; height: 100%; object-fit: cover; }
+        .smoked-content { padding: 24px; }
+        .smoked-content h3 { color: var(--navy); font-size: 1.25rem; margin-bottom: 8px; }
+        .smoked-content p { color: var(--gray); font-size: 14px; margin-bottom: 12px; }
+        
+        /* Delivery Info */
+        .delivery-section { background: var(--light-bg); }
+        .delivery-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            height: 100%;
+        }
+        .delivery-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(245,166,35,0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: var(--amber);
+            margin: 0 auto 20px;
+        }
+        .delivery-card h4 { color: var(--navy); font-size: 1.15rem; margin-bottom: 12px; }
+        .delivery-card p { color: var(--gray); font-size: 14px; line-height: 1.6; }
+        
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #ffffff;
+            padding: 70px 0 0;
+            border-top: 3px solid var(--amber);
+        }
+        .footer-logo {
+            height: 45px;
+            width: auto;
+            margin-bottom: 20px;
+            margin-left: 0;
+            display: block;
+            object-fit: contain;
+        }
+        @media (max-width: 575.98px) {
+            .footer-logo {
+                height: 38px;
+                margin: 0 auto 15px;
+            }
+        }
+        .footer h4, .footer h5 {
+            color: var(--navy);
+            font-family: var(--font-heading);
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--amber);
+            display: inline-block;
+        }
+        .footer p, .footer-tagline {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.75;
+        }
+        .footer-links { list-style: none; padding: 0; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 0;
+        }
+        .footer-links a:hover { color: var(--amber); padding-left: 5px; }
+        .footer-links a i { color: var(--amber); margin-right: 10px; font-size: 12px; }
+        .footer-bottom {
+            background: var(--light-bg);
+            padding: 20px 0;
+            margin-top: 50px;
+            border-top: 1px solid rgba(13,31,78,0.1);
+        }
+        .footer-bottom p {
+            color: var(--gray);
+            font-size: 13px;
+            margin: 0;
+            text-align: center;
+        }
+        .footer .social-links a {
+            width: 38px;
+            height: 38px;
+            background: var(--light-bg);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy);
+            font-size: 15px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: 1px solid rgba(13,31,78,0.1);
+            margin-right: 10px;
+        }
+        .footer .social-links a:hover {
+            background: var(--amber);
+            color: var(--navy);
+            border-color: var(--amber);
+        }
+        .contact-info-footer { color: var(--gray); font-size: 14px; line-height: 1.8; }
+        .contact-info-footer i { color: var(--amber); margin-right: 10px; width: 16px; }
+        
+        /* Floating Buttons */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 28px;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+            z-index: 999;
+            animation: bounce 2s infinite;
+            transition: all 0.3s ease;
+        }
+        .whatsapp-btn:hover { transform: scale(1.1); color: var(--white); }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--amber);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy);
+            font-size: 20px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { background: var(--amber-dark); color: var(--navy); }
+        
+        /* Scroll Animations */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        
+        /* Mobile navbar - white background, navy text */
+        @media (max-width: 991.98px) {
+            .navbar-collapse {
+                background: #ffffff;
+                border: 1px solid rgba(13,31,78,0.1);
+                border-radius: 12px;
+                padding: 16px 20px;
+                margin-top: 12px;
+                box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            }
+            .nav-link {
+                color: var(--navy) !important;
+                padding: 10px 8px !important;
+                border-bottom: 1px solid rgba(13,31,78,0.06);
+            }
+            .nav-link:last-child {
+                border-bottom: none;
+            }
+            .navbar-logo {
+                height: 42px;
+            }
+        }
+        @media (max-width: 575.98px) {
+            .navbar {
+                min-height: 65px;
+                padding: 8px 0;
+            }
+            .navbar-logo {
+                height: 36px;
+            }
+            .product-card { margin-bottom: 20px; }
+            .whatsapp-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 22px;
+                bottom: 85px;
+                right: 15px;
+            }
+            .back-to-top {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+                bottom: 20px;
+                right: 15px;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 991.98px) {
+            .page-hero { padding: 140px 0 80px; }
+        }
+        @media (max-width: 767.98px) {
+            .page-hero { padding: 130px 0 70px; }
+        }
+        
+        /* Reduce motion for users who prefer it */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+        
+        /* Focus styles for keyboard navigation */
+        a:focus,
+        button:focus,
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: 3px solid var(--amber);
+            outline-offset: 2px;
+        }
+        
+        /* Global image responsiveness */
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        @media (max-width: 375.98px) {
+            .btn-primary-amber,
+            .btn-outline-white,
+            .btn-cta {
+                font-size: 14px;
+                padding: 11px 16px;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .hero-headline {
+                font-size: 1.8rem;
+            }
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/OLLYBEE OO1.png" alt="Ollybee Farms Logo" class="navbar-logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="background-image: url('data:image/svg+xml,%3csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 30 30\'%3e%3cpath stroke=\'rgba%28255, 255, 255, 1%29\' stroke-linecap=\'round\' stroke-miterlimit=\'10\' stroke-width=\'2\' d=\'M4 7h22M4 15h22M4 23h22\'/%3e%3c/svg%3e');"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="hatchery.html">Hatchery</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="products.html" data-bs-toggle="dropdown" role="button">Products</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="products.html"><i class="fa-solid fa-fish me-2"></i>Fish Seeds & Fingerlings</a></li>
+                            <li><a class="dropdown-item" href="feeds.html"><i class="fa-solid fa-wheat-awn me-2"></i>Fish Feed</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="partners.html">Partners</a></li>
+                    <li class="nav-item"><a class="nav-link" href="sustainability.html">Sustainability</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <a href="contact.html" class="btn-cta-nav">Get a Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-content reveal">
+                <h1>Our <span>Products</span></h1>
+                <nav class="breadcrumb-nav">
+                    <a href="index.html">Home</a> / Products
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <!-- Commercial Fishes -->
+    <section class="products-section section-padding">
+        <div class="container">
+            <div class="text-center reveal">
+                <span class="section-eyebrow">Live Fish Seeds</span>
+                <h2 class="section-title">Our <strong>Products</strong></h2>
+                <div class="section-divider"></div>
+                <p style="color: var(--gray); max-width: 700px; margin: 0 auto 40px;" id="productsSubtitle">
+                    Loading products...
+                </p>
+            </div>
+            <div id="productsContainer"></div>
+        </div>
+    </section>
+
+    <!-- Size Guide -->
+    <section class="live-fish-section section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-4 mb-lg-0">
+                    <div class="reveal">
+                        <span class="section-eyebrow">Size Guide</span>
+                        <h2 class="section-title">Understanding Fish <strong>Sizes</strong></h2>
+                        <p style="color: var(--gray); line-height: 1.8; margin-bottom: 20px;">
+                            Understanding the 5 primary growth stages is crucial for managing feeding schedules and pond stocking. 
+                            Each stage requires specific feed sizes and care for optimal growth.
+                        </p>
+                        <p style="color: var(--gray); line-height: 1.8;">
+                            Fry start at 3.5-4.0mm and rely on yolk sac initially, then progress through fingerlings, 
+                            juveniles, melange, and finally to table size (500g-1kg+) at 4-6 months.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="size-table reveal">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Stage</th>
+                                    <th>Age</th>
+                                    <th>Size (grams)</th>
+                                    <th>Feed Size</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Fry</strong></td>
+                                    <td>0-2 weeks</td>
+                                    <td>0.5 - 2g</td>
+                                    <td>0.5mm fine feed</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Fingerlings</strong></td>
+                                    <td>2-4 weeks</td>
+                                    <td>3 - 4g</td>
+                                    <td>0.8mm - 2mm</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Post-Fingerlings</strong></td>
+                                    <td>4-6 weeks</td>
+                                    <td>5 - 8g</td>
+                                    <td>2mm feed</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Juveniles</strong></td>
+                                    <td>6-10 weeks</td>
+                                    <td>6 - 10g</td>
+                                    <td>High-protein transition feed</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Post-Juvenile / Melange</strong></td>
+                                    <td>10 weeks - 4 months</td>
+                                    <td>10g - 400g</td>
+                                    <td>Medium size feed</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Grow-out / Table Size</strong></td>
+                                    <td>4-6 months</td>
+                                    <td>500g - 1kg+</td>
+                                    <td>Large feed pellets</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Processed Products -->
+    <section class="smoked-section section-padding">
+        <div class="container">
+            <div class="text-center reveal">
+                <span class="section-eyebrow" style="color: var(--amber);">Processed</span>
+                <h2 class="section-title">Premium Processed <strong>Fish</strong></h2>
+                <div class="section-divider" style="background: var(--amber);"></div>
+                <p style="color: rgba(255,255,255,0.8); max-width: 700px; margin: 0 auto 40px;" id="processedSubtitle">
+                    Traditional smoked and fresh fish, ready for markets.
+                </p>
+            </div>
+            <div class="row g-4" id="processedContainer"></div>
+        </div>
+    </section>
+
+    <!-- Delivery Info -->
+    <section class="delivery-section section-padding">
+        <div class="container">
+            <div class="text-center reveal">
+                <span class="section-eyebrow">Logistics</span>
+                <h2 class="section-title">Delivery & <strong>Packaging</strong></h2>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="row g-4 mt-2">
+                <div class="col-md-6 col-lg-3">
+                    <div class="delivery-card reveal">
+                        <div class="delivery-icon">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <h4>Secure Packaging</h4>
+                        <p>Oxygenated bags and insulated boxes ensure fish arrive healthy.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="delivery-card reveal">
+                        <div class="delivery-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <h4>Nationwide Delivery</h4>
+                        <p>We deliver to all 36 states in Nigeria within 24-48 hours.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="delivery-card reveal">
+                        <div class="delivery-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>Survival Guarantee</h4>
+                        <p>48-hour survival guarantee on all live fish deliveries.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="delivery-card reveal">
+                        <div class="delivery-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h4>24/7 Support</h4>
+                        <p>Our team is available to assist with delivery and pond stocking.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="reveal">
+                <h2 style="color: var(--white); font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 20px;">Ready to Order?</h2>
+                <p style="color: rgba(255,255,255,0.8); max-width: 600px; margin: 0 auto 30px;">Contact us today for bulk pricing and delivery schedules. We serve farmers, distributors, and restaurants.</p>
+                <a href="https://wa.me/2347041512742?text=Hello%20Ollybee%20Farms%2C%20I%27d%20like%20to%20get%20a%20quote%20for%20fingerlings." target="_blank" class="btn-primary" style="width: auto; padding: 16px 40px;"><i class="fa-brands fa-whatsapp me-2"></i>Get a Quote via WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <img src="images/ollybee logo real (2).png" alt="Ollybee Farms Logo" class="footer-logo">
+                    <p class="footer-tagline">Innovating Aquaculture, Advancing Agriculture.</p>
+                    <div class="social-links mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-x-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="hatchery.html">Hatchery</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h4>Products</h4>
+                    <ul class="footer-links">
+                        <li><a href="products.html">Fingerlings</a></li>
+                        <li><a href="products.html">Juveniles</a></li>
+                        <li><a href="products.html">Smoked Fish</a></li>
+                        <li><a href="products.html">Table Size Fish</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h4>Contact</h4>
+                    <div class="contact-info-footer">
+                        <p><i class="fas fa-location-dot"></i> Isale Odo, Idiroko, Ogun State, Nigeria</p>
+                        <p><i class="fas fa-phone"></i> +234 912 902 7731</p>
+                        <p><i class="fas fa-envelope"></i> rsdofollybeefarms001@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-divider"></div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Ollybee Farms. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <a href="https://wa.me/2347041512742" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="#" class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></a>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Scroll animations
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+        
+        // Back to top
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+        backToTop.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+    <script src="js/convex-client.js"></script>
+    <script>
+        // Load products from Convex
+        async function loadProducts() {
+            try {
+                const products = await convexQuery("functions/products.js:listBySection", { section: "fingerlings" });
+                if (!products || products.length === 0) {
+                    document.getElementById('productsSubtitle').textContent = 'No products available yet. Contact us for inquiries.';
+                    return;
+                }
+
+                // Group by category
+                const categories = {};
+                const processed = [];
+                for (const p of products) {
+                    if (p.category === 'Processed') {
+                        processed.push(p);
+                    } else {
+                        if (!categories[p.category]) categories[p.category] = [];
+                        categories[p.category].push(p);
+                    }
+                }
+
+                const container = document.getElementById('productsContainer');
+                let html = '';
+
+                // Category icons/colors
+                const catIcons = {
+                    'Clarias': 'fas fa-fish',
+                    'Heterobranchus': 'fas fa-fish',
+                    'Hybrid': 'fas fa-fish',
+                    'Nile Tilapia': 'fas fa-fish',
+                    'Red Belly Pacu': 'fas fa-water',
+                    'Pangasius': 'fas fa-water',
+                    'Common Carp': 'fas fa-water',
+                    'Tilapia Mossambicus': 'fas fa-fish',
+                    'Heterotis': 'fas fa-water',
+                };
+                const catDescriptions = {
+                    'Clarias': 'African catfish species - the most popular for commercial farming in Nigeria.',
+                    'Heterobranchus': 'Large-growing catfish species with premium market value.',
+                    'Hybrid': 'Crossbreed of Clarias and Heterobranchus with superior growth.',
+                    'Nile Tilapia': 'Popular white fish with mild flavor, high market demand.',
+                    'Red Belly Pacu': 'Exotic species with omnivorous feeding habits.',
+                    'Pangasius': 'Shark catfish variety with boneless fillet potential.',
+                    'Common Carp': 'Hardy and adaptable species, cold water tolerant.',
+                    'Tilapia Mossambicus': 'Salt-tolerant tilapia variety for brackish waters.',
+                    'Heterotis': 'Premium large-growing species with export quality.',
+                };
+
+                let catIndex = 0;
+                for (const [catName, catProducts] of Object.entries(categories)) {
+                    const icon = catIcons[catName] || 'fas fa-fish';
+                    const desc = catDescriptions[catName] || '';
+                    
+                    html += `<div class="category-section ${catIndex > 0 ? 'mt-5' : ''}">
+                        <h3 class="category-title reveal" style="color: var(--navy); font-size: 1.8rem; margin: ${catIndex > 0 ? '50px' : '0'} 0 10px; text-align: center;">
+                            <i class="${icon}" style="color: var(--amber); margin-right: 10px;"></i>${catName}
+                        </h3>
+                        ${desc ? `<p style="color: var(--gray); text-align: center; max-width: 600px; margin: 0 auto 30px;">${desc}</p>` : ''}
+                        <div class="row g-4">`;
+                    
+                    for (const p of catProducts) {
+                        const features = (p.features || []).slice(0, 2);
+                        const badgeHtml = p.badge ? `<span class="product-badge badge-bestseller">${p.badge}</span>` : '';
+                        const imgHtml = p.image_url ? `<img src="${p.image_url}" alt="${p.name}">` : 
+                            `<div style="height:220px;background:#f0f4ff;display:flex;align-items:center;justify-content:center;color:var(--gray);font-size:14px;">No Image</div>`;
+                        const priceDisplay = p.price > 0 ? `₦${p.price.toLocaleString()}` : 'Contact for pricing';
+                        
+                        html += `<div class="col-md-6 col-lg-4">
+                            <div class="product-card reveal">
+                                ${badgeHtml}
+                                <div class="product-image">${imgHtml}</div>
+                                <div class="product-content">
+                                    <h3>${p.name}</h3>
+                                    <p>${p.description}</p>
+                                    <ul class="product-features">
+                                        ${features.map(f => `<li><i class="fas fa-check-circle"></i> ${f}</li>`).join('')}
+                                    </ul>
+                                    <div class="product-price">${priceDisplay} <span>${p.priceLabel}</span></div>
+                                    <a href="https://wa.me/2347041512742?text=Hello%20Ollybee%20Farms%2C%20I%27m%20interested%20in%20ordering%20${encodeURIComponent(p.name)}.%20Please%20send%20me%20more%20details." target="_blank" class="btn-primary"><i class="fa-brands fa-whatsapp me-2"></i>Order via WhatsApp</a>
+                                </div>
+                            </div>
+                        </div>`;
+                    }
+                    html += `</div></div>`;
+                    catIndex++;
+                }
+
+                container.innerHTML = html;
+
+                // Load processed products
+                if (processed.length > 0) {
+                    const procContainer = document.getElementById('processedContainer');
+                    const procHtml = processed.map(p => {
+                        const priceDisplay = p.price > 0 ? `₦${p.price.toLocaleString()}` : 'Contact for pricing';
+                        const badgeHtml = p.badge ? `<span class="product-badge badge-new" style="position: absolute; top: 15px; right: 15px;">${p.badge}</span>` : '';
+                        const imgHtml = p.image_url ? `<img src="${p.image_url}" alt="${p.name}">` : 
+                            `<div style="height:220px;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.5);font-size:14px;">No Image</div>`;
+                        return `<div class="col-md-6 col-lg-4">
+                            <div class="smoked-card reveal">
+                                ${badgeHtml}
+                                <div class="smoked-image">${imgHtml}</div>
+                                <div class="smoked-content">
+                                    <h3>${p.name}</h3>
+                                    <p>${p.description}</p>
+                                    <div class="product-price">${priceDisplay} <span>${p.priceLabel}</span></div>
+                                    <a href="https://wa.me/2347041512742?text=Hello%20Ollybee%20Farms%2C%20I%27m%20interested%20in%20ordering%20${encodeURIComponent(p.name)}.%20Please%20send%20me%20more%20details." target="_blank" class="btn-primary"><i class="fa-brands fa-whatsapp me-2"></i>Order via WhatsApp</a>
+                                </div>
+                            </div>
+                        </div>`;
+                    }).join('');
+                    procContainer.innerHTML = procHtml;
+                }
+
+                document.getElementById('productsSubtitle').textContent = 
+                    'Premium quality fingerlings, juveniles, and processed fish. Healthy, disease-free, and ready for your ponds and markets.';
+                
+                // Re-trigger reveal animations for newly added content
+                const newReveals = document.querySelectorAll('#productsContainer .reveal, #processedContainer .reveal');
+                const newObserver = new IntersectionObserver((entries) => { 
+                    entries.forEach(entry => { 
+                        if (entry.isIntersecting) { 
+                            entry.target.classList.add('visible'); 
+                            newObserver.unobserve(entry.target); 
+                        } 
+                    }); 
+                }, { threshold: 0.12 });
+                newReveals.forEach(el => newObserver.observe(el));
+            } catch(e) {
+                console.error("Failed to load products:", e);
+                document.getElementById('productsSubtitle').textContent = 'Unable to load products. Please refresh or contact us.';
+            }
+        }
+        loadProducts();
+    </script>
+</body>
+</html>

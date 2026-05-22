@@ -1,0 +1,10 @@
+{
+  "projectId": "your_project_id_here",
+  "apiKey": "your_api_key_here",
+  "region": "us-east-1",
+  "functions": {
+    "path": "functions",
+    "entry": "index.ts"
+  },
+  "schema": "schema.ts"
+}

@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fish Feed — Ollybee Farms</title>
+    <meta name="description" content="Ollybee Farms distributes premium fish feed from ADM, Skretting, Olam Agri and Prime — tested on live fish before reaching your farm.">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ollybeefarms.com/feeds.html">
+    <meta property="og:title" content="Fish Feed — Ollybee Farms">
+    <meta property="og:description" content="Premium fish feed from ADM, Skretting, Olam Agri, Prime — tested on our live fish before reaching your farm.">
+    <meta property="og:image" content="https://ollybeefarms.com/images/OLLYBEE%20OO1.png">
+    <link rel="canonical" href="https://ollybeefarms.com/feeds.html">
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #0d1f4e;
+            --navy-dark: #0a3060;
+            --navy-darker: #091535;
+            --amber: #f5a623;
+            --amber-dark: #e09513;
+            --aqua: #00b4d8;
+            --white: #ffffff;
+            --light-bg: #f0f4ff;
+            --dark-text: #111111;
+            --gray: #6b7280;
+            --mid-gray: #6b7280;
+            --nav-bg: #ffffff;
+            --footer-bg: #ffffff;
+            --font-heading: 'Exo 2', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-body); color: var(--dark-text); background: var(--white); overflow-x: hidden; padding-top: 75px; }
+        @media (max-width: 575.98px) { body { padding-top: 65px; } }
+
+        /* Header & Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            min-height: 80px;
+            padding-top: 12px;
+            padding-bottom: 12px;
+            align-items: center;
+            transition: all 0.3s ease;
+            background: #ffffff;
+            box-shadow: 0 2px 15px rgba(13,31,78,0.08);
+        }
+        .navbar.scrolled {
+            background: #ffffff;
+            box-shadow: 0 2px 20px rgba(13,31,78,0.12);
+        }
+        .navbar-logo { height: 50px; width: auto; max-width: none !important; display: block; object-fit: contain; }
+        .navbar-brand { padding-top: 0; padding-bottom: 0; display: flex; align-items: center; line-height: 1; }
+        .nav-link { color: var(--navy) !important; font-weight: 600; margin: 0 12px; position: relative; padding: 8px 0 !important; }
+        .nav-link:hover, .nav-link.active { color: var(--amber) !important; }
+        .navbar-nav .dropdown-toggle::after { border-top-color: var(--navy); }
+        .navbar-toggler { border-color: rgba(13,31,78,0.3); }
+        .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%230d1f4e' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e"); }
+        .dropdown-menu { background: #ffffff; border-top: 3px solid #f5a623; border-radius: 0 0 8px 8px; box-shadow: 0 8px 30px rgba(0,0,0,0.12); min-width: 220px; padding: 12px 0; margin-top: 0; }
+        .dropdown-item { font-family: 'DM Sans', sans-serif; font-size: 14px; color: #111111; padding: 10px 24px; border-left: 3px solid transparent; transition: all 0.2s; }
+        .dropdown-item:hover, .dropdown-item.active { color: #f5a623; border-left-color: #f5a623; background: #f0f4ff; }
+        .navbar-toggler { border: none; color: var(--white) !important; }
+        .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e"); }
+
+        /* Page Hero */
+        .page-hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%); padding: 160px 0 120px; position: relative; overflow: hidden; }
+        .breadcrumb { background: none; padding: 0; margin-bottom: 30px; }
+        .breadcrumb-item a { color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s ease; }
+        .breadcrumb-item a:hover { color: var(--amber); }
+        .breadcrumb-item.active { color: var(--amber); }
+        .breadcrumb-item + .breadcrumb-item::before { color: rgba(255,255,255,0.4); }
+        .page-hero-eyebrow { display: block; color: var(--amber); text-transform: uppercase; letter-spacing: 3px; font-weight: 600; font-size: 13px; margin-bottom: 15px; }
+        .page-hero-title { font-family: var(--font-heading); font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; color: var(--white); line-height: 1.2; margin-bottom: 20px; }
+        .page-hero-title strong { color: var(--amber); }
+        .text-amber { color: var(--amber); }
+        .page-hero-sub { color: rgba(255,255,255,0.75); font-size: 17px; max-width: 550px; margin-bottom: 30px; line-height: 1.75; }
+        .hero-btn-group { display: flex; gap: 15px; flex-wrap: wrap; }
+        .btn-primary-amber { background: var(--amber); color: var(--navy); padding: 15px 35px; border-radius: 50px; font-weight: 600; text-decoration: none; display: inline-block; border: 2px solid var(--amber); transition: all 0.3s ease; }
+        .btn-primary-amber:hover { background: var(--amber-dark); border-color: var(--amber-dark); color: var(--navy); transform: translateY(-2px); }
+        .btn-outline-white { background: transparent; color: var(--white); padding: 15px 35px; border-radius: 50px; font-weight: 600; text-decoration: none; display: inline-block; border: 2px solid rgba(255,255,255,0.5); transition: all 0.3s ease; }
+        .btn-outline-white:hover { background: var(--white); color: var(--navy); transform: translateY(-2px); }
+        .hero-badge-circle { width: 220px; height: 220px; border-radius: 50%; border: 3px solid rgba(245,166,35,0.4); background: rgba(245,166,35,0.08); display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto; animation: pulse-badge 3s ease-in-out infinite; }
+        .hero-badge-circle i { font-size: 52px; color: var(--amber); margin-bottom: 12px; }
+        .badge-title { font-family: var(--font-heading); font-size: 22px; font-weight: 800; color: var(--white); line-height: 1; }
+        .badge-sub { font-size: 13px; color: rgba(255,255,255,0.65); text-align: center; margin-top: 4px; }
+        @keyframes pulse-badge { 0%, 100% { box-shadow: 0 0 0 0 rgba(245,166,35,0.2); } 50% { box-shadow: 0 0 0 20px rgba(245,166,35,0); } }
+        .hero-wave { position: absolute; bottom: 0; left: 0; width: 100%; line-height: 0; }
+        .hero-wave svg { display: block; width: 100%; height: 80px; }
+
+        /* Section Utilities */
+        .section-padding { padding: 90px 0; }
+        @media (max-width: 991.98px) { .section-padding { padding: 70px 0; } }
+        @media (max-width: 767.98px) { .section-padding { padding: 55px 0; } }
+        @media (max-width: 575.98px) { .section-padding { padding: 40px 0; } }
+        .section-eyebrow { display: block; color: var(--amber); text-transform: uppercase; letter-spacing: 3px; font-weight: 600; font-size: 13px; margin-bottom: 10px; }
+        .section-title { font-family: var(--font-heading); font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800; color: var(--navy); line-height: 1.25; margin-bottom: 16px; }
+        .section-title strong { color: var(--amber); }
+        .section-subtitle { color: var(--gray); font-size: 16px; max-width: 600px; margin: 0 auto; line-height: 1.75; }
+        .title-underline { width: 80px; height: 4px; background: linear-gradient(90deg, var(--amber) 0%, var(--aqua) 100%); margin: 0 auto 20px; }
+        .section-eyebrow-light { display: block; color: var(--amber); text-transform: uppercase; letter-spacing: 3px; font-weight: 600; font-size: 13px; margin-bottom: 10px; }
+        .section-title-light { font-family: var(--font-heading); font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800; color: var(--white); line-height: 1.25; margin-bottom: 16px; }
+        .section-title-light strong { color: var(--amber); }
+        .section-subtitle-light { color: rgba(255,255,255,0.65); font-size: 16px; max-width: 600px; margin: 0 auto; line-height: 1.75; }
+
+        /* Difference Section */
+        .difference-section { background: var(--light-bg); }
+        .difference-card { background: var(--white); border-radius: 16px; padding: 36px 28px; height: 100%; border-bottom: 4px solid transparent; box-shadow: 0 4px 20px rgba(0,0,0,0.05); transition: all 0.3s ease; }
+        .difference-card:hover { border-bottom-color: var(--amber); transform: translateY(-6px); box-shadow: 0 12px 35px rgba(0,0,0,0.1); }
+        .diff-icon-wrap { width: 62px; height: 62px; background: rgba(245,166,35,0.1); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 26px; color: var(--amber); margin-bottom: 20px; transition: all 0.3s ease; }
+        .difference-card:hover .diff-icon-wrap { background: var(--amber); color: var(--white); }
+        .difference-card h3 { font-family: var(--font-heading); font-size: 1.15rem; font-weight: 700; color: var(--navy); margin-bottom: 12px; }
+        .difference-card p { color: var(--gray); font-size: 15px; line-height: 1.75; margin: 0; }
+
+        /* Testing Section */
+        .testing-section { background: var(--navy); }
+        .process-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 36px 28px; height: 100%; position: relative; transition: all 0.3s ease; }
+        .process-card:hover { background: rgba(245,166,35,0.08); border-color: rgba(245,166,35,0.3); transform: translateY(-6px); }
+        .process-number { font-family: var(--font-heading); font-size: 3.5rem; font-weight: 900; color: rgba(245,166,35,0.15); line-height: 1; margin-bottom: 16px; }
+        .process-icon { width: 56px; height: 56px; background: rgba(245,166,35,0.12); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--amber); margin-bottom: 20px; }
+        .process-card h3 { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 12px; }
+        .process-card p { color: rgba(255,255,255,0.65); font-size: 14px; line-height: 1.75; margin: 0; }
+        .trust-line { display: inline-flex; align-items: center; gap: 12px; background: rgba(245,166,35,0.1); border: 1px solid rgba(245,166,35,0.3); border-radius: 50px; padding: 14px 30px; color: var(--white); font-size: 15px; font-weight: 500; }
+        .trust-line i { color: var(--amber); font-size: 20px; }
+
+        /* Feed Products Section */
+        .feed-products-section { background: var(--white); }
+        .feed-filter-tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 10px; }
+        .feed-tab { padding: 9px 22px; border-radius: 50px; border: 2px solid rgba(13,31,78,0.15); background: transparent; color: var(--navy); font-family: var(--font-body); font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.25s ease; }
+        .feed-tab:hover, .feed-tab.active { background: var(--amber); border-color: var(--amber); color: var(--navy); }
+        .feed-card { background: var(--white); border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.07); transition: all 0.3s ease; height: 100%; display: flex; flex-direction: column; border: 1px solid rgba(13,31,78,0.08); }
+        .feed-card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px rgba(0,0,0,0.12); }
+        .feed-card-header { padding: 20px 24px; display: flex; align-items: center; justify-content: center; min-height: 80px; }
+        .feed-card-header img { max-height: 50px; max-width: 100%; object-fit: contain; }
+        .adm-header { background: rgba(0,82,156,0.08); }
+        .skretting-header { background: rgba(0,120,60,0.08); }
+        .olam-header { background: rgba(255,107,0,0.08); }
+        .prime-header { background: rgba(13,31,78,0.06); }
+        .feed-brand-logo img { height: 35px; width: auto; object-fit: contain; }
+        .logo-text-fallback { font-family: var(--font-heading); font-size: 18px; font-weight: 800; color: var(--navy); }
+        .feed-type-badge { background: var(--amber); color: var(--navy); font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 50px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .feed-card-body { padding: 24px; flex-grow: 1; }
+        .feed-name { font-family: var(--font-heading); font-size: 1.15rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+        .feed-desc { color: var(--gray); font-size: 14px; line-height: 1.7; margin-bottom: 18px; }
+        .feed-specs { margin-bottom: 18px; }
+        .feed-spec { display: flex; align-items: center; gap: 10px; color: var(--dark-text); font-size: 13px; padding: 5px 0; border-bottom: 1px solid rgba(13,31,78,0.06); }
+        .feed-spec:last-child { border-bottom: none; }
+        .feed-spec i { color: var(--amber); width: 16px; }
+        .feed-certified-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(34,197,94,0.1); color: #16a34a; border: 1px solid rgba(34,197,94,0.3); border-radius: 50px; padding: 6px 14px; font-size: 12px; font-weight: 600; }
+        .feed-certified-badge i { color: #16a34a; }
+        .feed-card-footer { padding: 16px 24px 24px; display: flex; gap: 10px; }
+        .btn-order-feed { flex: 1; background: var(--amber); color: var(--navy); padding: 11px 16px; border-radius: 50px; text-align: center; font-weight: 700; font-size: 14px; text-decoration: none; transition: all 0.3s ease; font-family: var(--font-heading); }
+        .btn-order-feed:hover { background: var(--amber-dark); color: var(--navy); transform: translateY(-2px); }
+        .btn-enquire-feed { padding: 11px 18px; border-radius: 50px; border: 2px solid rgba(13,31,78,0.2); color: var(--navy); font-weight: 600; font-size: 14px; text-decoration: none; transition: all 0.3s ease; white-space: nowrap; }
+        .btn-enquire-feed:hover { border-color: var(--navy); background: var(--navy); color: var(--white); }
+        .feed-item.hidden { display: none; }
+
+        /* CTA Banner */
+        .cta-banner { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%); padding: 100px 0; text-align: center; }
+        .cta-title { font-family: var(--font-heading); font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800; color: var(--white); margin-bottom: 20px; }
+        .cta-title strong { color: var(--amber); }
+        .cta-text { color: rgba(255,255,255,0.75); font-size: 16px; max-width: 550px; margin: 0 auto 30px; line-height: 1.75; }
+        .btn-cta { background: var(--amber); color: var(--navy); padding: 15px 35px; border-radius: 50px; font-weight: 600; text-decoration: none; display: inline-block; border: 2px solid var(--amber); transition: all 0.3s ease; }
+        .btn-cta:hover { background: var(--amber-dark); border-color: var(--amber-dark); color: var(--navy); transform: translateY(-2px); }
+        .btn-cta-outline { background: transparent; color: var(--white); padding: 15px 35px; border-radius: 50px; font-weight: 600; text-decoration: none; display: inline-block; border: 2px solid rgba(255,255,255,0.5); transition: all 0.3s ease; }
+        .btn-cta-outline:hover { background: var(--white); color: var(--navy); transform: translateY(-2px); }
+
+        /* Footer */
+        .footer {
+            background: #ffffff;
+            padding: 70px 0 0;
+            border-top: 3px solid var(--amber);
+        }
+        .footer-logo { height: 45px; width: auto; margin-bottom: 20px; margin-left: 0; display: block; object-fit: contain; }
+        @media (max-width: 575.98px) { .footer-logo { height: 38px; margin: 0 auto 15px; } }
+        .footer h4, .footer h5 {
+            color: var(--navy);
+            font-family: var(--font-heading);
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--amber);
+            display: inline-block;
+        }
+        .footer p, .footer-tagline {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.75;
+        }
+        .footer-links { list-style: none; padding: 0; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 0;
+        }
+        .footer-links a:hover { color: var(--amber); padding-left: 5px; }
+        .footer-links a i { color: var(--amber); margin-right: 10px; font-size: 12px; }
+        .footer-bottom {
+            background: var(--light-bg);
+            padding: 20px 0;
+            margin-top: 50px;
+            border-top: 1px solid rgba(13,31,78,0.1);
+        }
+        .footer-bottom p {
+            color: var(--gray);
+            font-size: 13px;
+            margin: 0;
+            text-align: center;
+        }
+        .footer .social-links a {
+            width: 38px;
+            height: 38px;
+            background: var(--light-bg);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy);
+            font-size: 15px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: 1px solid rgba(13,31,78,0.1);
+            margin-right: 10px;
+        }
+        .footer .social-links a:hover {
+            background: var(--amber);
+            color: var(--navy);
+            border-color: var(--amber);
+        }
+        .contact-info-footer { color: var(--gray); font-size: 14px; line-height: 1.8; }
+        .contact-info-footer i { color: var(--amber); margin-right: 10px; width: 16px; }
+
+        /* Floating Buttons */
+        .whatsapp-btn { position: fixed; bottom: 100px; right: 20px; width: 60px; height: 60px; background: var(--amber); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 28px; text-decoration: none; box-shadow: 0 4px 20px rgba(245,166,35,0.4); z-index: 999; animation: bounce 2s infinite; transition: all 0.3s ease; }
+        .whatsapp-btn:hover { background: var(--amber-dark); transform: scale(1.1); }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 60% { transform: translateY(-5px); } }
+        .back-to-top { position: fixed; bottom: 30px; right: 20px; width: 50px; height: 50px; background: var(--navy); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--amber); font-size: 20px; text-decoration: none; box-shadow: 0 4px 15px rgba(0,0,0,0.2); z-index: 999; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { background: var(--amber); color: var(--navy); }
+
+        /* Scroll Reveal */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* Mobile navbar - white background, navy text */
+        @media (max-width: 991.98px) {
+            .navbar-collapse {
+                background: #ffffff;
+                border: 1px solid rgba(13,31,78,0.1);
+                border-radius: 12px;
+                padding: 16px 20px;
+                margin-top: 12px;
+                box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            }
+            .nav-link {
+                color: var(--navy) !important;
+                padding: 10px 8px !important;
+                border-bottom: 1px solid rgba(13,31,78,0.06);
+            }
+            .nav-link:last-child { border-bottom: none; }
+            .navbar-logo { height: 42px; }
+        }
+        @media (max-width: 575.98px) {
+            .navbar { min-height: 65px; padding: 8px 0; }
+            .navbar-logo { height: 36px; }
+            .whatsapp-btn { width: 50px; height: 50px; font-size: 22px; bottom: 85px; right: 15px; }
+            .back-to-top { width: 40px; height: 40px; font-size: 16px; bottom: 20px; right: 15px; }
+            .form-control { font-size: 16px; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 991.98px) {
+            .page-hero { padding: 140px 0 100px; }
+            .hero-badge-circle { width: 180px; height: 180px; margin-top: 30px; }
+        }
+        @media (max-width: 767.98px) {
+            .page-hero { padding: 130px 0 90px; }
+            .feed-filter-tabs { gap: 8px; }
+            .feed-tab { padding: 8px 16px; font-size: 13px; }
+            .difference-card, .process-card, .feed-card { margin-bottom: 20px; }
+            .hero-btn-group { flex-direction: column; }
+            .btn-primary-amber, .btn-outline-white { width: 100%; text-align: center; }
+        }
+        
+        /* Reduce motion for users who prefer it */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+            .reveal { opacity: 1 !important; transform: none !important; }
+        }
+        
+        /* Focus styles for keyboard navigation */
+        a:focus, button:focus, input:focus, select:focus, textarea:focus { outline: 3px solid var(--amber); outline-offset: 2px; }
+        
+        /* Global image responsiveness */
+        img { max-width: 100%; height: auto; }
+        
+        @media (max-width: 375.98px) {
+            .btn-primary-amber,
+            .btn-outline-white,
+            .btn-cta {
+                font-size: 14px;
+                padding: 11px 16px;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .hero-headline {
+                font-size: 1.8rem;
+            }
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg scrolled" id="mainNavbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/OLLYBEE OO1.png" alt="Ollybee Farms" class="navbar-logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="hatchery.html">Hatchery</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="products.html" data-bs-toggle="dropdown" role="button">Products</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="products.html"><i class="fa-solid fa-fish me-2"></i>Fish Seeds & Fingerlings</a></li>
+                            <li><a class="dropdown-item active" href="feeds.html"><i class="fa-solid fa-wheat-awn me-2"></i>Fish Feed</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="partners.html">Partners</a></li>
+                    <li class="nav-item"><a class="nav-link" href="sustainability.html">Sustainability</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <a href="contact.html" class="btn-cta-nav">Get a Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item"><a href="products.html">Products</a></li>
+                    <li class="breadcrumb-item active">Fish Feed</li>
+                </ol>
+            </nav>
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <span class="page-hero-eyebrow">Feed Distribution & Testing</span>
+                    <h1 class="page-hero-title">Feed You Can <strong>Trust</strong> —<br>Tested Before It Reaches<br><span class="text-amber">Your Farm.</span></h1>
+                    <p class="page-hero-sub">Ollybee Farms is an authorised distributor of premium fish feed from the world's leading manufacturers. Every feed we sell has been tested on our own live fish — so you get results, not guesses.</p>
+                    <div class="hero-btn-group">
+                        <a href="#feed-products" class="btn-primary-amber">View Feed Products</a>
+                        <a href="#testing-process" class="btn-outline-white">How We Test</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center mt-5 mt-lg-0">
+                    <div class="hero-badge-circle">
+                        <i class="fa-solid fa-flask-vial"></i>
+                        <span class="badge-title">Ollybee</span>
+                        <span class="badge-sub">Tested & Approved</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-wave">
+            <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#f0f4ff" fill-opacity="1" d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Difference Section -->
+    <section class="difference-section section-padding">
+        <div class="container">
+            <div class="text-center mb-5 reveal">
+                <span class="section-eyebrow">Why It Matters</span>
+                <h2 class="section-title">The Ollybee Feed <strong>Difference</strong></h2>
+                <div class="title-underline mx-auto"></div>
+                <p class="section-subtitle">Most feed distributors never see the inside of a fish pond. We live in one. Every feed we sell has been through our hatchery and tested against our own fish before it earns a place in our catalogue.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="difference-card reveal">
+                        <div class="diff-icon-wrap"><i class="fa-solid fa-flask-vial"></i></div>
+                        <h3>Lab & Field Tested</h3>
+                        <p>Every feed goes through controlled feeding trials on our live catfish and tilapia before we recommend it to a single farmer.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="difference-card reveal">
+                        <div class="diff-icon-wrap"><i class="fa-solid fa-chart-line"></i></div>
+                        <h3>FCR Data Backed</h3>
+                        <p>We measure Feed Conversion Ratio on every trial — so we know exactly how much feed produces 1kg of fish growth before you spend a naira on it.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="difference-card reveal">
+                        <div class="diff-icon-wrap"><i class="fa-solid fa-certificate"></i></div>
+                        <h3>Ollybee Certified</h3>
+                        <p>Only feeds that pass our survival rate, health, and growth benchmarks earn the Ollybee Certified stamp and get distributed to farmers.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="difference-card reveal">
+                        <div class="diff-icon-wrap"><i class="fa-solid fa-handshake"></i></div>
+                        <h3>Global Brand Partners</h3>
+                        <p>We work directly with ADM, Skretting, Olam Agri, and Prime — the most trusted names in aquaculture nutrition worldwide.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="difference-card reveal">
+                        <div class="diff-icon-wrap"><i class="fa-solid fa-truck-fast"></i></div>
+                        <h3>Nationwide Delivery</h3>
+                        <p>We deliver directly to fish farmers across Nigeria — bulk orders, farm-gate delivery, and flexible payment options available.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="difference-card reveal">
+                        <div class="diff-icon-wrap"><i class="fa-solid fa-comments"></i></div>
+                        <h3>Expert Feeding Advice</h3>
+                        <p>Every order comes with guidance from our team on feeding schedules, quantities, and best practices for your specific species and pond type.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testing Process Section -->
+    <section class="testing-section section-padding" id="testing-process">
+        <div class="container">
+            <div class="text-center mb-5 reveal">
+                <span class="section-eyebrow-light">Our Process</span>
+                <h2 class="section-title-light">How We Test Every <strong>Feed</strong></h2>
+                <div class="title-underline mx-auto"></div>
+                <p class="section-subtitle-light">Before any feed earns a place in our catalogue, it goes through a rigorous four-stage testing protocol on our own live fish in our hatchery ponds.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="process-card reveal">
+                        <div class="process-number">01</div>
+                        <div class="process-icon"><i class="fa-solid fa-box-open"></i></div>
+                        <h3>Sample Testing</h3>
+                        <p>We receive feed samples directly from our manufacturing partners and set up controlled feeding trials across dedicated test ponds.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="process-card reveal">
+                        <div class="process-number">02</div>
+                        <div class="process-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <h3>FCR Analysis</h3>
+                        <p>We measure Feed Conversion Ratio precisely — tracking how much feed is required to produce every kilogram of fish growth over the trial period.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="process-card reveal">
+                        <div class="process-number">03</div>
+                        <div class="process-icon"><i class="fa-solid fa-microscope"></i></div>
+                        <h3>Health Monitoring</h3>
+                        <p>Fish health, survival rate, disease resistance, and physical condition are monitored and recorded throughout the entire trial.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="process-card reveal">
+                        <div class="process-number">04</div>
+                        <div class="process-icon"><i class="fa-solid fa-certificate"></i></div>
+                        <h3>Ollybee Certified</h3>
+                        <p>Only feeds that meet our growth, survival, and health benchmarks earn the Ollybee Certified badge and enter our distribution catalogue.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5 reveal">
+                <div class="trust-line">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Every feed in our catalogue has passed all 4 stages. No exceptions.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feed Products Section -->
+    <section class="feed-products-section section-padding" id="feed-products">
+        <div class="container">
+            <div class="text-center mb-5 reveal">
+                <span class="section-eyebrow">What We Stock</span>
+                <h2 class="section-title">Our Feed <strong>Catalogue</strong></h2>
+                <div class="title-underline mx-auto"></div>
+                <p class="section-subtitle">All feeds below are Ollybee Certified — tested and approved in our own ponds before distribution.</p>
+            </div>
+            <div class="feed-filter-tabs reveal">
+                <button class="feed-tab active" data-filter="all">All Feeds</button>
+                <button class="feed-tab" data-filter="adm">ADM</button>
+                <button class="feed-tab" data-filter="skretting">Skretting</button>
+                <button class="feed-tab" data-filter="olam">Olam Agri</button>
+                <button class="feed-tab" data-filter="prime">Prime</button>
+            </div>
+            <div class="row g-4 mt-2" id="feedGrid">
+                <div class="col-lg-4 col-md-6 feed-item" data-brand="adm">
+                    <div class="feed-card reveal">
+                        <div class="feed-card-header adm-header">
+                            <div class="feed-brand-logo">
+                                <img src="images/adm-logo.png" alt="ADM" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                                <span class="logo-text-fallback" style="display:none;">ADM</span>
+                            </div>
+                            <span class="feed-type-badge">Starter Feed</span>
+                        </div>
+                        <div class="feed-card-body">
+                            <h3 class="feed-name">ADM Aqua Starter</h3>
+                            <p class="feed-desc">High-protein starter feed for fingerlings and juveniles — optimised for rapid early growth and high survival rates.</p>
+                            <div class="feed-specs">
+                                <div class="feed-spec"><i class="fa-solid fa-percent"></i><span>45% Crude Protein</span></div>
+                                <div class="feed-spec"><i class="fa-solid fa-weight-hanging"></i><span>Available: 5kg · 15kg · 25kg</span></div>
+                                <div class="feed-spec"><i class="fa-solid fa-fish"></i><span>Catfish · Tilapia</span></div>
+                            </div>
+                            <div class="feed-certified-badge"><i class="fa-solid fa-circle-check"></i>Ollybee Tested & Approved</div>
+                        </div>
+                        <div class="feed-card-footer">
+                            <a href="https://wa.me/2347041512742?text=Hello%20Ollybee%20Farms%2C%20I%27m%20interested%20in%20ordering%20ADM%20Aqua%20Starter%20feed.%20Please%20send%20me%20more%20details." target="_blank" class="btn-order-feed"><i class="fa-brands fa-whatsapp me-2"></i>Order via WhatsApp</a>
+                            <a href="contact.html" class="btn-enquire-feed">Enquire</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 feed-item" data-brand="adm">
+                    <div class="feed-card reveal">
+                        <div class="feed-card-header adm-header">
+                            <div class="feed-brand-logo">
+                                <img src="images/adm-logo.png" alt="ADM" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                                <span class="logo-text-fallback" style="display:none;">ADM</span>
+                            </div>
+                            <span class="feed-type-badge">Grower Feed</span>
+                        </div>
+                        <div class="feed-card-body">
+                            <h3 class="feed-name">ADM Aqua Grower</h3>
+                            <p class="feed-desc">Balanced grower feed for the grow-out phase — designed to maximise weight gain while keeping FCR low and cost efficient.</p>
+                            <div class="feed-specs">
+                                <div class="feed-spec"><i class="fa-solid fa-percent"></i><span>42% Crude Protein</span></div>
+                                <div class="feed-spec"><i class="fa-solid fa-weight-hanging"></i><span>Available: 15kg · 25kg · 50kg</span></div>
+                                <div class="feed-spec"><i class="fa-solid fa-fish"></i><span>Catfish · Tilapia · Pacu</span></div>
+                            </div>
+                            <div class="feed-certified-badge"><i class="fa-solid fa-circle-check"></i>Ollybee Tested & Approved</div>
+                        </div>
+                        <div class="feed-card-footer">
+                            <a href="https://wa.me/2347041512742?text=Hello%20Ollybee%20Farms%2C%20I%27m%20interested%20in%20ordering%20ADM%20Aqua%20Grower%20feed.%20Please%20send%20me%20more%20details." target="_blank" class="btn-order-feed"><i class="fa-brands fa-whatsapp me-2"></i>Order via WhatsApp</a>
+                            <a href="contact.html" class="btn-enquire-feed">Enquire</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 feed-item" data-brand="skretting">
+                    <div class="feed-card reveal">
+                        <div class="feed-card-header skretting-header">
+                            <div class="feed-brand-logo">
+                                <img src="images/skretting-logo.png" alt="Skretting" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                                <span class="logo-text-fallback" style="display:none;">Skretting</span>
+                            </div>
+                            <span class="feed-type-badge">Premium Feed</span>
+                        </div>
+                        <div class="feed-card-body">
+                            <h3 class="feed-name">Skretting Catfish Pro</h3>
+                            <p class="feed-desc">Norwegian precision nutrition adapted for African catfish farming — known for exceptional FCR and outstanding survival rates.</p>
+                            <div class="feed-specs">
+                                <div class="feed-spec"><i class="fa-solid fa-percent"></i><span>48% Crude Protein</span></div>
+                                <div class="feed-spec"><i class="fa-solid fa-weight-hanging"></i><span>Available: 15kg · 25kg</span></div>
+                                <div class="feed-spec"><i class="fa-solid fa-fish"></i><span>Catfish · Heterotis</span></div>
+                            </div>
+                            <div class="feed-certified-badge"><i class="fa-solid fa-circle-check"></i>Ollybee Tested & Approved</div>
+                        </div>
+                        <div class="feed-card-footer">
+                            <a href="https://wa.me/2347041512742?text=Hello%20Ollybee%20Farms%2C%20I%27m%20interested%20in%20ordering%20Skretting%20Catfish%20Pro%20feed.%20Please%20send%20me%20more%20details." target="_blank" class="btn-order-feed"><i class="fa-brands fa-whatsapp me-2"></i>Order via WhatsApp</a>
+                            <a href="contact.html" class="btn-enquire-feed">Enquire</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 feed-item" data-brand="olam">
+                    <div class="feed-card reveal">
+                        <div class="feed-card-header olam-header">
+                            <div class="feed-brand-logo">
+                                <img src="images/olam-logo.png" alt="Olam Agri" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                                <span class="logo-text-fallback" style="display:none;">Olam Agri</span>
+                            </div>
+                            <span class="feed-type-badge">Local Adapted</span>
+                        </div>
+                        <div class="feed-card-body">
+                            <h3 class="feed-name">Olam Aqua Nigeria</h3>
+                            <p class="feed-desc">Pan-African formulation built specifically for West African species and tropical pond conditions — affordable and widely available.</p>
+                            <div class="feed-specs">
+                                <div class="feed-spec"><i class="fa-solid fa-percent"></i><span>40% Crude Protein</span></div>
+                                <div class="feed-spec"><i class="fa-solid fa-weight-hanging"></i><span>Available: 10kg · 25kg · 50kg</span></div>
+                                <div class="feed-spec"><i class="fa-solid fa-fish"></i><span>Catfish · Tilapia · Carp</span></div>
+                            </div>
+                            <div class="feed-certified-badge"><i class="fa-solid fa-circle-check"></i>Ollybee Tested & Approved</div>
+                        </div>
+                        <div class="feed-card-footer">
+                            <a href="https://wa.me/2347041512742?text=Hello%20Ollybee%20Farms%2C%20I%27m%20interested%20in%20ordering%20Olam%20Aqua%20Nigeria%20feed.%20Please%20send%20me%20more%20details." target="_blank" class="btn-order-feed"><i class="fa-brands fa-whatsapp me-2"></i>Order via WhatsApp</a>
+                            <a href="contact.html" class="btn-enquire-feed">Enquire</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 feed-item" data-brand="prime">
+                    <div class="feed-card reveal">
+                        <div class="feed-card-header prime-header">
+                            <div class="feed-brand-logo">
+                                <img src="images/prime-logo.png" alt="Prime Feed" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                                <span class="logo-text-fallback" style="display:none;">Prime</span>
+                            </div>
+                            <span class="feed-type-badge">Value Feed</span>
+                        </div>
+                        <div class="feed-card-body">
+                            <h3 class="feed-name">Prime Aquaculture Feed</h3>
+                            <p class="feed-desc">Nigerian-produced, cost-effective feed for smallholder and commercial farmers — tested by Ollybee to ensure minimum quality standards.</p>
+                            <div class="feed-specs">
+                                <div class="feed-spec"><i class="fa-solid fa-percent"></i><span>38% Crude Protein</span></div>
+                                <div class="feed-spec"><i class="fa-solid fa-weight-hanging"></i><span>Available: 5kg · 15kg · 25kg</span></div>
+                                <div class="feed-spec"><i class="fa-solid fa-fish"></i><span>Catfish · Tilapia</span></div>
+                            </div>
+                            <div class="feed-certified-badge"><i class="fa-solid fa-circle-check"></i>Ollybee Tested & Approved</div>
+                        </div>
+                        <div class="feed-card-footer">
+                            <a href="https://wa.me/2347041512742?text=Hello%20Ollybee%20Farms%2C%20I%27m%20interested%20in%20ordering%20Prime%20Aquaculture%20Feed.%20Please%20send%20me%20more%20details." target="_blank" class="btn-order-feed"><i class="fa-brands fa-whatsapp me-2"></i>Order via WhatsApp</a>
+                            <a href="contact.html" class="btn-enquire-feed">Enquire</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner">
+        <div class="container text-center">
+            <div class="reveal">
+                <h2 class="cta-title">Ready to Feed Your Fish <strong>Right?</strong></h2>
+                <p class="cta-text">Order Ollybee Certified fish feed today — tested, approved, and delivered to your farm across Nigeria.</p>
+                <div style="display:flex; gap:15px; justify-content:center; flex-wrap:wrap;">
+                    <a href="https://wa.me/2347041512742?text=Hello%20Ollybee%20Farms%2C%20I%27d%20like%20to%20place%20an%20order%20for%20fish%20feed." target="_blank" class="btn-cta"><i class="fa-brands fa-whatsapp me-2"></i>Place an Order via WhatsApp</a>
+                    <a href="partners.html" class="btn-cta-outline">Meet Our Partners</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <img src="images/OLLYBEE OO1.png" alt="Ollybee Farms" class="footer-logo">
+                    <p class="footer-about">Nigeria's trusted hatchery since 1996 — breeding quality fingerlings and raising premium catfish for farmers across West Africa.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="hatchery.html">Hatchery</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="partners.html">Partners</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h4 class="footer-title">Products</h4>
+                    <ul class="footer-links">
+                        <li><a href="products.html">Fish Seeds</a></li>
+                        <li><a href="products.html">Fingerlings</a></li>
+                        <li><a href="products.html">Juveniles</a></li>
+                        <li><a href="feeds.html">Fish Feed</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h4 class="footer-title">Contact Us</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i><span>Ollybee Farms, Ogun State, Nigeria</span></li>
+                        <li><i class="fas fa-phone"></i><span>+234 912 902 7731</span></li>
+                        <li><i class="fas fa-envelope"></i><span>rsdofollybeefarms001@gmail.com</span></li>
+                        <li><i class="fas fa-clock"></i><span>Mon - Sun: 8:00 AM - 6:00 PM</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-divider"></div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Ollybee Farms. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <a href="https://wa.me/2347041512742" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="#" class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></a>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        'use strict';
+        const navbar = document.getElementById('mainNavbar');
+        window.addEventListener('scroll', () => { if (window.scrollY > 80) navbar.classList.add('scrolled'); });
+        const backTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => { backTop?.classList.toggle('visible', window.scrollY > 300); });
+        backTop?.addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        const reveals = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); } }); }, { threshold: 0.12 });
+        reveals.forEach(el => revealObserver.observe(el));
+        const tabs = document.querySelectorAll('.feed-tab');
+        const feedItems = document.querySelectorAll('.feed-item');
+        tabs.forEach(tab => { tab.addEventListener('click', () => { tabs.forEach(t => t.classList.remove('active')); tab.classList.add('active'); const filter = tab.getAttribute('data-filter'); feedItems.forEach(item => { if (filter === 'all' || item.getAttribute('data-brand') === filter) item.classList.remove('hidden'); else item.classList.add('hidden'); }); }); });
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => { anchor.addEventListener('click', function(e) { const target = document.querySelector(this.getAttribute('href')); if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }); });
+    </script>
+    <script src="js/convex-client.js"></script>
+    <script>
+        // Load feeds from Convex
+        async function loadFeeds() {
+            try {
+                const feeds = await convexQuery("functions/feeds.js:listActive");
+                const brands = await convexQuery("functions/feeds.js:listBrands");
+                
+                if (!feeds || feeds.length === 0) return;
+
+                // Replace static tab buttons with dynamic brand tabs
+                const tabContainer = document.querySelector('.feed-tabs');
+                if (tabContainer) {
+                    tabContainer.innerHTML = '<button class="feed-tab active" data-filter="all">All Brands</button>' +
+                        brands.map(b => `<button class="feed-tab" data-filter="${b.toLowerCase().replace(/\s+/g,'-')}">${b}</button>`).join('');
+                    
+                    // Reattach tab events
+                    tabContainer.querySelectorAll('.feed-tab').forEach(tab => {
+                        tab.addEventListener('click', function() {
+                            tabContainer.querySelectorAll('.feed-tab').forEach(t => t.classList.remove('active'));
+                            this.classList.add('active');
+                            const filter = this.getAttribute('data-filter');
+                            document.querySelectorAll('.feed-item').forEach(item => {
+                                if (filter === 'all' || item.getAttribute('data-brand') === filter) {
+                                    item.classList.remove('hidden');
+                                } else {
+                                    item.classList.add('hidden');
+                                }
+                            });
+                        });
+                    });
+                }
+
+                // Brand colors
+                const brandColors = {
+                    'Skretting': 'rgba(0,120,60,0.08)',
+                    'Olam Agri': 'rgba(255,107,0,0.08)',
+                    'Prime': 'rgba(13,31,78,0.06)',
+                    'ADM': 'rgba(0,100,150,0.08)',
+                    'Aller Aqua': 'rgba(0,150,100,0.08)',
+                    'Cargill': 'rgba(100,50,0,0.08)',
+                };
+
+                // Group feeds by brand
+                const grouped = {};
+                for (const f of feeds) {
+                    if (!grouped[f.brand]) grouped[f.brand] = [];
+                    grouped[f.brand].push(f);
+                }
+
+                // Replace static feed cards
+                const feedGrid = document.getElementById('feedGrid');
+                if (!feedGrid) return;
+
+                let html = '';
+                const brandNameMap = {};
+                brands.forEach(b => { brandNameMap[b.toLowerCase().replace(/\s+/g,'-')] = b; });
+
+                for (const [brand, brandFeeds] of Object.entries(grouped)) {
+                    const brandKey = brand.toLowerCase().replace(/\s+/g,'-');
+                    const bgColor = brandColors[brand] || 'rgba(13,31,78,0.06)';
+                    const logoName = brand.toLowerCase().replace(/\s+/g,'-');
+                    
+                    for (const f of brandFeeds) {
+                        const priceDisplay = f.price ? `₦${f.price.toLocaleString()}` : 'Contact for pricing';
+                        const badgeHtml = f.badge ? `<span class="product-badge" style="position:absolute;top:15px;right:15px;background:var(--amber);color:var(--navy);padding:4px 12px;border-radius:50px;font-size:11px;font-weight:700;">${f.badge}</span>` : '';
+                        const sizeHtml = f.pellet_size ? `<div style="font-size:13px;color:var(--amber);margin-bottom:12px;"><i class="fas fa-ruler me-1"></i>Pellet size: <strong>${f.pellet_size}</strong></div>` : '';
+
+                        html += `<div class="col-lg-4 col-md-6 feed-item" data-brand="${brandKey}">
+                            <div class="feed-card reveal">
+                                ${badgeHtml}
+                                <div class="feed-card-header" style="background:${bgColor};">
+                                    <div class="brand-logo">
+                                        ${f.logo_url 
+                                            ? `<img src="${f.logo_url}" alt="${brand}" style="max-height:50px;">`
+                                            : `<img src="images/${logoName}-logo.png" alt="${brand}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                                               <span class="logo-text-fallback" style="display:none;">${brand}</span>`
+                                        }
+                                    </div>
+                                </div>
+                                <div class="feed-card-body">
+                                    <h3 class="feed-name">${f.name}</h3>
+                                    ${sizeHtml}
+                                    <p style="color:var(--gray);font-size:14px;margin-bottom:16px;">${f.description}</p>
+                                    <ul class="product-features" style="list-style:none;padding:0;margin:0 0 20px;">
+                                        ${(f.features || []).map(feat => `<li style="color:var(--gray);font-size:13px;margin-bottom:6px;display:flex;align-items:center;"><i class="fas fa-check-circle" style="color:var(--amber);margin-right:10px;width:16px;"></i>${feat}</li>`).join('')}
+                                    </ul>
+                                    <div class="feed-price" style="font-family:var(--font-heading);font-size:1.5rem;font-weight:800;color:var(--navy);margin-bottom:8px;">${priceDisplay}</div>
+                                    <div style="font-size:13px;color:var(--gray);">${f.priceLabel}</div>
+                                </div>
+                                <div class="feed-card-footer">
+                                    <a href="https://wa.me/2347041512742?text=Hello%20Ollybee%20Farms%2C%20I%27m%20interested%20in%20ordering%20${encodeURIComponent(f.name)}%20feed.%20Please%20send%20me%20more%20details." target="_blank" class="btn-order-feed"><i class="fa-brands fa-whatsapp me-2"></i>Order via WhatsApp</a>
+                                </div>
+                            </div>
+                        </div>`;
+                    }
+                }
+
+                feedGrid.innerHTML = html;
+                
+                // Re-trigger reveal animations
+                const newReveals = feedGrid.querySelectorAll('.reveal');
+                const newObserver = new IntersectionObserver((entries) => { 
+                    entries.forEach(entry => { 
+                        if (entry.isIntersecting) { 
+                            entry.target.classList.add('visible'); 
+                            newObserver.unobserve(entry.target); 
+                        } 
+                    }); 
+                }, { threshold: 0.12 });
+                newReveals.forEach(el => newObserver.observe(el));
+
+            } catch(e) {
+                console.error("Failed to load feeds:", e);
+            }
+        }
+        loadFeeds();
+    </script>
+</body>
+</html>

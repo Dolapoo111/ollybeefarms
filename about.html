@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us — Ollybee Farms</title>
+    <meta name="description" content="Learn about Ollybee Farms — Nigeria's premier fish hatchery since 1996. Our story, mission, and commitment to aquaculture excellence.">
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --navy: #0d1f4e;
+            --navy-dark: #0a3060;
+            --navy-darker: #091535;
+            --amber: #f5a623;
+            --amber-dark: #e09513;
+            --aqua: #00b4d8;
+            --white: #ffffff;
+            --light-bg: #f0f4ff;
+            --dark-text: #111111;
+            --gray: #6b7280;
+            --mid-gray: #6b7280;
+            --nav-bg: #ffffff;
+            --footer-bg: #ffffff;
+            --font-heading: 'Exo 2', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            color: var(--dark-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: 75px;
+        }
+        @media (max-width: 575.98px) {
+            body {
+                padding-top: 65px;
+            }
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+        }
+        
+        /* ================================
+           NAVBAR
+           ================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            min-height: 80px;
+            padding-top: 12px;
+            padding-bottom: 12px;
+            align-items: center;
+            transition: all 0.3s ease;
+            background: #ffffff;
+            box-shadow: 0 2px 15px rgba(13,31,78,0.08);
+        }
+        
+        .navbar.scrolled {
+            background: #ffffff;
+            box-shadow: 0 2px 20px rgba(13,31,78,0.12);
+        }
+        
+        .navbar-logo {
+            height: 50px;
+            width: auto;
+            max-width: none !important;
+            display: block;
+            object-fit: contain;
+        }
+
+        .navbar-brand {
+            padding-top: 0;
+            padding-bottom: 0;
+            display: flex;
+            align-items: center;
+            line-height: 1;
+        }
+        
+        .nav-link {
+            color: var(--navy) !important;
+            font-weight: 600;
+            margin: 0 12px;
+            position: relative;
+            padding: 8px 0 !important;
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--amber) !important;
+        }
+        
+        .navbar-nav .dropdown-toggle::after {
+            border-top-color: var(--navy);
+        }
+        
+        .btn-cta-nav {
+            background: var(--amber);
+            color: var(--navy) !important;
+            padding: 10px 25px !important;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            border: 2px solid var(--amber);
+            transition: all 0.3s ease;
+        }
+        .btn-cta-nav:hover { background: var(--amber-dark); transform: translateY(-2px); }
+        
+        /* ================================
+           PAGE HERO
+           ================================ */
+        .page-hero {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+            padding: 160px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .page-hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+        
+        .page-hero h1 {
+            color: var(--white);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        
+        .page-hero h1 span {
+            color: var(--amber);
+        }
+        
+        .breadcrumb-nav {
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .breadcrumb-nav a {
+            color: var(--white);
+            text-decoration: none;
+        }
+        
+        .breadcrumb-nav a:hover {
+            color: var(--amber);
+        }
+        
+        /* ================================
+           SECTION STYLES
+           ================================ */
+        .section-padding {
+            padding: 90px 0;
+        }
+        @media (max-width: 991.98px) {
+            .section-padding { padding: 70px 0; }
+        }
+        @media (max-width: 767.98px) {
+            .section-padding { padding: 55px 0; }
+        }
+        @media (max-width: 575.98px) {
+            .section-padding { padding: 40px 0; }
+        }
+        
+        .section-eyebrow {
+            color: var(--amber);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 500;
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--navy);
+            margin-bottom: 15px;
+        }
+        
+        .section-title strong {
+            color: var(--amber);
+        }
+        
+        .section-divider {
+            width: 60px;
+            height: 4px;
+            background: var(--amber);
+            margin: 0 auto 40px;
+        }
+        
+        /* ================================
+           OUR STORY SECTION
+           ================================ */
+        .story-section {
+            background: var(--white);
+        }
+        
+        .story-image {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+        
+        .story-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .story-text h3 {
+            color: var(--navy);
+            font-size: 1.75rem;
+            margin-bottom: 20px;
+        }
+        
+        .story-text p {
+            color: var(--gray);
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        /* ================================
+           MISSION & VISION
+           ================================ */
+        .mission-section {
+            background: var(--light-bg);
+        }
+        
+        .mission-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            height: 100%;
+            text-align: center;
+        }
+        
+        .mission-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(245,166,35,0.15);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: var(--amber);
+            margin: 0 auto 24px;
+        }
+        
+        .mission-card h3 {
+            color: var(--navy);
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+        
+        .mission-card p {
+            color: var(--gray);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        
+        /* ================================
+           VALUES SECTION
+           ================================ */
+        .values-section {
+            background: var(--navy);
+        }
+        
+        .values-section .section-title {
+            color: var(--white);
+        }
+        
+        .value-item {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .value-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(245,166,35,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: var(--amber);
+            margin: 0 auto 20px;
+        }
+        
+        .value-item h4 {
+            color: var(--white);
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+        
+        .value-item p {
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        /* ================================
+           TIMELINE SECTION
+           ================================ */
+        .timeline-section {
+            background: var(--white);
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: var(--amber);
+        }
+        
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 30px;
+            position: relative;
+            margin-bottom: 40px;
+        }
+        
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 30px;
+        }
+        
+        .timeline-content {
+            background: var(--light-bg);
+            border-radius: 12px;
+            padding: 24px;
+            max-width: 350px;
+            position: relative;
+        }
+        
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -10px;
+            width: 20px;
+            height: 20px;
+            background: var(--amber);
+            border-radius: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::before {
+            right: auto;
+            left: -10px;
+        }
+        
+        .timeline-year {
+            color: var(--amber);
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .timeline-content h4 {
+            color: var(--navy);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+        
+        .timeline-content p {
+            color: var(--gray);
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* ================================
+           FOOTER
+           ================================ */
+        .footer {
+            background: #ffffff;
+            padding: 70px 0 0;
+            border-top: 3px solid var(--amber);
+        }
+        
+        .footer-logo {
+            height: 45px;
+            width: auto;
+            margin-bottom: 20px;
+            margin-left: 0;
+            display: block;
+            object-fit: contain;
+        }
+        @media (max-width: 575.98px) {
+            .footer-logo {
+                height: 38px;
+                margin: 0 auto 15px;
+            }
+        }
+        
+        .footer h4,
+        .footer h5 {
+            color: var(--navy);
+            font-family: var(--font-heading);
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--amber);
+            display: inline-block;
+        }
+        
+        .footer p,
+        .footer-tagline {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.75;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 0;
+        }
+        
+        .footer-links a:hover {
+            color: var(--amber);
+            padding-left: 5px;
+        }
+        
+        .footer-links a i {
+            color: var(--amber);
+            margin-right: 10px;
+            font-size: 12px;
+        }
+        
+        .footer-bottom {
+            background: var(--light-bg);
+            padding: 20px 0;
+            margin-top: 50px;
+            border-top: 1px solid rgba(13,31,78,0.1);
+        }
+        
+        .footer-bottom p {
+            color: var(--gray);
+            font-size: 13px;
+            margin: 0;
+            text-align: center;
+        }
+        
+        .footer .social-links a {
+            width: 38px;
+            height: 38px;
+            background: var(--light-bg);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy);
+            font-size: 15px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: 1px solid rgba(13,31,78,0.1);
+            margin-right: 10px;
+        }
+        
+        .footer .social-links a:hover {
+            background: var(--amber);
+            color: var(--navy);
+            border-color: var(--amber);
+        }
+        
+        .contact-info-footer {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        
+        .contact-info-footer i {
+            color: var(--amber);
+            margin-right: 10px;
+            width: 16px;
+        }
+        
+        /* ================================
+           FLOATING BUTTONS
+           ================================ */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 28px;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+            z-index: 999;
+            animation: bounce 2s infinite;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            color: var(--white);
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--amber);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy);
+            font-size: 20px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: var(--amber-dark);
+            color: var(--navy);
+        }
+        
+        /* ================================
+           SCROLL ANIMATIONS
+           ================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Mobile navbar - white background, navy text */
+        @media (max-width: 991.98px) {
+            .navbar-collapse {
+                background: #ffffff;
+                border: 1px solid rgba(13,31,78,0.1);
+                border-radius: 12px;
+                padding: 16px 20px;
+                margin-top: 12px;
+                box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            }
+            .nav-link {
+                color: var(--navy) !important;
+                padding: 10px 8px !important;
+                border-bottom: 1px solid rgba(13,31,78,0.06);
+            }
+            .nav-link:last-child {
+                border-bottom: none;
+            }
+            .dropdown-menu {
+                background: var(--light-bg) !important;
+                border: none;
+                border-radius: 8px;
+                box-shadow: none;
+                padding: 8px 0;
+                margin-left: 15px;
+            }
+            .dropdown-item {
+                color: var(--navy) !important;
+                font-size: 14px;
+                padding: 9px 16px;
+            }
+            .dropdown-item:hover {
+                color: var(--amber) !important;
+                background: transparent;
+            }
+            .navbar-logo {
+                height: 42px;
+            }
+        }
+        @media (max-width: 575.98px) {
+            .navbar {
+                min-height: 65px;
+                padding: 8px 0;
+            }
+            .navbar-logo {
+                height: 36px;
+            }
+        }
+        
+        /* ================================
+           RESPONSIVE
+           ================================ */
+        @media (max-width: 991.98px) {
+            .page-hero {
+                padding: 140px 0 80px;
+            }
+            
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-left: 50px;
+                padding-right: 0;
+            }
+            
+            .timeline-content::before,
+            .timeline-item:nth-child(even) .timeline-content::before {
+                left: -40px;
+                right: auto;
+            }
+            
+            .ceo-section {
+                text-align: center;
+                padding: 60px 0;
+            }
+            
+            .ceo-image-wrapper {
+                margin: 0 auto 35px;
+            }
+            
+            .about-image {
+                transform: rotate(0deg) !important;
+                margin-bottom: 30px;
+            }
+        }
+        
+        @media (max-width: 767.98px) {
+            .timeline-item {
+                padding-left: 20px !important;
+                border-left: 3px solid var(--amber);
+            }
+            
+            .mission-card {
+                margin-bottom: 20px;
+            }
+            
+            .footer {
+                padding: 40px 0 0;
+                text-align: center;
+            }
+            
+            .footer-links a {
+                justify-content: center;
+            }
+            
+            .footer .social-links {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 575.98px) {
+            .whatsapp-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 22px;
+                bottom: 85px;
+                right: 15px;
+            }
+            
+            .back-to-top {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+                bottom: 20px;
+                right: 15px;
+            }
+            
+            .form-control {
+                font-size: 16px;
+            }
+        }
+        
+        /* Reduce motion for users who prefer it */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+        
+        /* Focus styles for keyboard navigation */
+        a:focus,
+        button:focus,
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: 3px solid var(--amber);
+            outline-offset: 2px;
+        }
+        
+        /* Global image responsiveness */
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        @media (max-width: 375.98px) {
+            .btn-primary-amber,
+            .btn-outline-white,
+            .btn-cta {
+                font-size: 14px;
+                padding: 11px 16px;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .hero-headline {
+                font-size: 1.8rem;
+            }
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/OLLYBEE OO1.png" alt="Ollybee Farms Logo" class="navbar-logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="background-image: url('data:image/svg+xml,%3csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 30 30\'%3e%3cpath stroke=\'%230d1f4e\' stroke-linecap=\'round\' stroke-miterlimit=\'10\' stroke-width=\'2\' d=\'M4 7h22M4 15h22M4 23h22\'/%3e%3c/svg%3e');"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="hatchery.html">Hatchery</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="products.html" data-bs-toggle="dropdown" role="button">Products</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="products.html"><i class="fa-solid fa-fish me-2"></i>Fish Seeds & Fingerlings</a></li>
+                            <li><a class="dropdown-item" href="feeds.html"><i class="fa-solid fa-wheat-awn me-2"></i>Fish Feed</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="partners.html">Partners</a></li>
+                    <li class="nav-item"><a class="nav-link" href="sustainability.html">Sustainability</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <a href="contact.html" class="btn-cta-nav">Get a Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-content reveal">
+                <h1>About <span>Ollybee</span></h1>
+                <nav class="breadcrumb-nav">
+                    <a href="index.html">Home</a> / About Us
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="story-section section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="story-image reveal">
+                        <img src="images/farm_overview_hq.jpg" alt="Ollybee Farms">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="story-text reveal">
+                        <span class="section-eyebrow">Our Story</span>
+                        <h2 class="section-title">Innovating Aquaculture, <strong>Advancing Agriculture</strong></h2>
+                        <p>
+                            Ollybee Farms is an aquaculture-focused agricultural enterprise dedicated to the production of quality fish seeds and sustainable farming solutions for farmers across Nigeria.
+                        </p>
+                        <p>
+                            Established in 1996 by Mr. Olaide Badru, the farm has evolved through decades of hands-on experience, innovation, and commitment to excellence in fish farming. With a strong foundation in hatchery operations, Ollybee Farms specializes primarily in catfish breeding while also raising other species including pangasius, tilapia, heterotis, pacu, common carp, and snakehead fish.
+                        </p>
+                        <p>
+                            As the farm continues to grow, Ollybee Farms is expanding into broader areas of agriculture, including crop and livestock production, with a focus on sustainable practices, food production, and agricultural development.
+                        </p>
+                        <p>
+                            Driven by experience and guided by innovation, Ollybee Farms remains committed to supporting farmers, supplying quality stock, and contributing to the growth of agriculture in Nigeria and beyond.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section class="mission-section section-padding">
+        <div class="container">
+            <div class="text-center reveal">
+                <span class="section-eyebrow">Our Purpose</span>
+                <h2 class="section-title">Mission & <strong>Vision</strong></h2>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="row g-4 mt-2">
+                <div class="col-md-6">
+                    <div class="mission-card reveal">
+                        <div class="mission-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3>Our Mission</h3>
+                        <p>
+                            To provide Nigerian farmers with the highest quality fish seeds and aquaculture solutions, 
+                            while promoting sustainable farming practices that protect our environment and ensure 
+                            food security for future generations.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="mission-card reveal">
+                        <div class="mission-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3>Our Vision</h3>
+                        <p>
+                            To become West Africa's leading integrated agricultural company, setting the standard 
+                            for excellence in aquaculture and expanding into crop production and livestock farming 
+                            to create a sustainable food ecosystem.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values Section -->
+    <section class="values-section section-padding">
+        <div class="container">
+            <div class="text-center reveal">
+                <span class="section-eyebrow" style="color: var(--amber);">What We Stand For</span>
+                <h2 class="section-title">Our Core <strong>Values</strong></h2>
+                <div class="section-divider" style="background: var(--amber);"></div>
+            </div>
+            
+            <div class="row g-4 mt-4">
+                <div class="col-md-4">
+                    <div class="value-item reveal">
+                        <div class="value-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h4>Quality First</h4>
+                        <p>We never compromise on quality. Every fingerling and juvenile we produce meets the highest standards.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="value-item reveal">
+                        <div class="value-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h4>Sustainability</h4>
+                        <p>We combine natural pond nutrients with premium-quality manufactured feed in our eco-friendly practices to protect our environment for future generations.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="value-item reveal">
+                        <div class="value-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h4>Farmer Success</h4>
+                        <p>Your success is our success. We provide ongoing support to help our partners thrive.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="value-item reveal">
+                        <div class="value-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h4>Innovation</h4>
+                        <p>We continuously improve our breeding techniques and farming methods through research.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="value-item reveal">
+                        <div class="value-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>Integrity</h4>
+                        <p>We do business with honesty and transparency, building trust with every interaction.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="value-item reveal">
+                        <div class="value-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4>Community</h4>
+                        <p>We support local communities through employment and partnerships with small-scale farmers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section section-padding">
+        <div class="container">
+            <div class="text-center reveal">
+                <span class="section-eyebrow">Our Journey</span>
+                <h2 class="section-title">The <strong>Timeline</strong></h2>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="timeline mt-5">
+                <div class="timeline-item reveal">
+                    <div class="timeline-content">
+                        <div class="timeline-year">1996</div>
+                        <h4>Foundation</h4>
+                        <p>Ollybee Farms established by Mr. Olaide Badru with a vision to transform Nigeria's aquaculture industry.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item reveal">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2005</div>
+                        <h4>Catfish Specialization</h4>
+                        <p>Developed expertise in catfish breeding (Clarias, Heterobranchus, and Hybrid varieties) with quality fingerling production.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item reveal">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2012</div>
+                        <h4>Hatchery Excellence</h4>
+                        <p>Built strong foundation in hatchery operations with 95%+ survival rate fingerlings supplied nationwide.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item reveal">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2018</div>
+                        <h4>Species Diversification</h4>
+                        <p>Expanded breeding program to include pangasius, tilapia, heterotis, pacu, common carp, and snakehead fish.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item reveal">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2026</div>
+                        <h4>Agricultural Expansion</h4>
+                        <p>Expanding into crop and livestock production, building a fully integrated agricultural enterprise serving farmers across Nigeria.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CEO Spotlight Section -->
+    <section class="ceo-section" style="background: var(--navy); padding: 80px 0;">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-4 mb-lg-0 text-center">
+                    <div class="ceo-image-wrapper reveal" style="position: relative; display: inline-block;">
+                        <div class="ceo-accent-amber" style="position: absolute; width: 100px; height: 100px; background: var(--amber); border-radius: 50%; top: -20px; left: -20px; z-index: 0;"></div>
+                        <div class="ceo-accent-aqua" style="position: absolute; width: 80px; height: 80px; background: var(--aqua); border-radius: 50%; bottom: -15px; right: -15px; z-index: 0;"></div>
+                        <img src="images/ceo pic.jpg" alt="Mr. Olaide Badru - CEO of Ollybee Farms" class="ceo-image" style="position: relative; z-index: 1; width: 300px; height: 300px; object-fit: cover; border-radius: 50%; border: 5px solid white; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="reveal">
+                        <div class="ceo-quote-mark" style="font-size: 60px; color: var(--amber); line-height: 1; margin-bottom: 10px; font-family: Georgia, serif;">"</div>
+                        <p class="ceo-message" style="font-size: 18px; line-height: 1.8; color: var(--gray); margin-bottom: 30px; font-style: italic;">
+                            At Ollybee Farms, we believe that quality starts from the seed. For over 28 years, I have dedicated my life to building a hatchery that Nigerian farmers can trust. Our commitment to excellence, sustainability, and farmer success drives everything we do.
+                        </p>
+                        <div class="ceo-signature" style="font-family: 'Dancing Script', cursive; font-size: 32px; color: var(--navy); margin-bottom: 10px;">Olaide Badru</div>
+                        <div class="ceo-name" style="font-family: var(--font-heading); font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 5px;">Mr. Olaide Badru</div>
+                        <div class="ceo-title" style="color: var(--amber); font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 2px;">Founder & CEO, Ollybee Farms</div>
+                        <a href="about.html" class="btn-outline-white mt-4" style="margin-top: 30px; display: inline-block;">Read Full Story</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-banner" style="background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%); padding: 80px 0; position: relative; overflow: hidden;">
+        <div class="container">
+            <div class="cta-content reveal text-center" style="position: relative; z-index: 1;">
+                <h2 class="cta-title" style="font-family: 'Exo 2', sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: white; margin-bottom: 20px;">Ready to Partner With Us?</h2>
+                <p class="cta-text" style="color: rgba(255,255,255,0.8); font-size: 18px; max-width: 600px; margin: 0 auto 32px;">Contact us today to learn more about our products and how we can help your farm succeed.</p>
+                <a href="https://wa.me/2347041512742?text=Hello%20Ollybee%20Farms%2C%20I%27d%20like%20to%20get%20in%20touch." target="_blank" class="btn-cta" style="background: var(--amber); color: var(--navy); padding: 18px 48px; border-radius: 50px; font-family: 'Exo 2', sans-serif; font-weight: 700; font-size: 16px; text-decoration: none; display: inline-block; transition: all 0.3s ease;"><i class="fa-brands fa-whatsapp me-2"></i>Get in Touch via WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <img src="images/ollybee logo real (2).png" alt="Ollybee Farms Logo" class="footer-logo">
+                    <p class="footer-tagline">Innovating Aquaculture, Advancing Agriculture.</p>
+                    <div class="social-links mt-3">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About</a></li>
+                        <li><a href="products.html"><i class="fas fa-chevron-right"></i> Products</a></li>
+                        <li><a href="hatchery.html"><i class="fas fa-chevron-right"></i> Hatchery</a></li>
+                        <li><a href="sustainability.html"><i class="fas fa-chevron-right"></i> Sustainability</a></li>
+                        <li><a href="news.html"><i class="fas fa-chevron-right"></i> News</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h4>Products</h4>
+                    <ul class="footer-links">
+                        <li><a href="products.html"><i class="fas fa-chevron-right"></i> African Catfish</a></li>
+                        <li><a href="products.html"><i class="fas fa-chevron-right"></i> Nile Tilapia</a></li>
+                        <li><a href="products.html"><i class="fas fa-chevron-right"></i> Fingerlings</a></li>
+                        <li><a href="products.html"><i class="fas fa-chevron-right"></i> Juveniles</a></li>
+                        <li><a href="products.html"><i class="fas fa-chevron-right"></i> Smoked Fish</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h4>Contact Us</h4>
+                    <div class="contact-info-footer">
+                        <p><i class="fas fa-location-dot"></i> Ollybee Farms,<br>Isale Odo, Idiroko, Ogun State, Nigeria</p>
+                        <p><i class="fas fa-phone"></i> +234 912 902 7731</p>
+                        <p><i class="fas fa-envelope"></i> rsdofollybeefarms001@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-divider"></div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Ollybee Farms. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <a href="https://wa.me/2347041512742" class="whatsapp-btn" target="_blank" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <a href="#" class="back-to-top" id="backToTop" aria-label="Back to Top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/convex-client.js"></script>
+    
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Scroll animations
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+        
+        // Back to top button
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+        
+        backToTop.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

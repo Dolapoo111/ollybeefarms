@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us — Ollybee Farms</title>
+    <meta name="description" content="Get in touch with Ollybee Farms. Request a quote, ask questions, or visit our hatchery in Isale Odo, Idiroko, Ogun State, Nigeria.">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ollybeefarms.com/contact.html">
+    <meta property="og:title" content="Contact Us — Ollybee Farms">
+    <meta property="og:description" content="Get in touch with Ollybee Farms — request a quote, ask questions, or visit our hatchery.">
+    <meta property="og:image" content="https://ollybeefarms.com/images/OLLYBEE%20OO1.png">
+    <link rel="canonical" href="https://ollybeefarms.com/contact.html">
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --navy: #0d1f4e;
+            --navy-dark: #0a3060;
+            --navy-darker: #091535;
+            --amber: #f5a623;
+            --amber-dark: #e09513;
+            --aqua: #00b4d8;
+            --white: #ffffff;
+            --light-bg: #f0f4ff;
+            --dark-text: #111111;
+            --gray: #6b7280;
+            --mid-gray: #6b7280;
+            --nav-bg: #ffffff;
+            --footer-bg: #ffffff;
+            --font-heading: 'Exo 2', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            color: var(--dark-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: 75px;
+        }
+        @media (max-width: 575.98px) { body { padding-top: 65px; } }
+        h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); font-weight: 700; }
+        
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            min-height: 80px;
+            padding-top: 12px;
+            padding-bottom: 12px;
+            align-items: center;
+            transition: all 0.3s ease;
+            background: #ffffff;
+            box-shadow: 0 2px 15px rgba(13,31,78,0.08);
+        }
+        .navbar.scrolled {
+            background: #ffffff;
+            box-shadow: 0 2px 20px rgba(13,31,78,0.12);
+        }
+        .navbar-logo { height: 50px; width: auto; max-width: none !important; display: block; object-fit: contain; }
+        .navbar-brand { padding-top: 0; padding-bottom: 0; display: flex; align-items: center; line-height: 1; }
+        .nav-link { color: var(--navy) !important; font-weight: 600; margin: 0 12px; position: relative; padding: 8px 0 !important; }
+        .nav-link:hover, .nav-link.active { color: var(--amber) !important; }
+        .navbar-nav .dropdown-toggle::after { border-top-color: var(--navy); }
+        .navbar-toggler { border-color: rgba(13,31,78,0.3); }
+        .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%230d1f4e' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e"); }
+        .btn-cta-nav {
+            background: var(--amber);
+            color: var(--navy) !important;
+            padding: 10px 25px !important;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            border: 2px solid var(--amber);
+            transition: all 0.3s ease;
+        }
+        .btn-cta-nav:hover { background: var(--amber-dark); transform: translateY(-2px); }
+        
+        /* Page Hero */
+        .page-hero {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+            padding: 160px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .page-hero-content { position: relative; z-index: 1; text-align: center; }
+        .page-hero h1 { color: var(--white); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; margin-bottom: 16px; }
+        .page-hero h1 span { color: var(--amber); }
+        .breadcrumb-nav { color: rgba(255,255,255,0.7); }
+        .breadcrumb-nav a { color: var(--white); text-decoration: none; }
+        .breadcrumb-nav a:hover { color: var(--amber); }
+        
+        /* Sections */
+        .section-padding { padding: 90px 0; }
+        @media (max-width: 991.98px) { .section-padding { padding: 70px 0; } }
+        @media (max-width: 767.98px) { .section-padding { padding: 55px 0; } }
+        @media (max-width: 575.98px) { .section-padding { padding: 40px 0; } }
+        .section-eyebrow { color: var(--amber); text-transform: uppercase; letter-spacing: 3px; font-weight: 500; font-size: 14px; margin-bottom: 10px; display: block; }
+        .section-title { font-size: clamp(2rem, 4vw, 3rem); color: var(--navy); margin-bottom: 15px; }
+        .section-title strong { color: var(--amber); }
+        .section-divider { width: 60px; height: 4px; background: var(--amber); margin: 0 auto 40px; }
+        
+        /* Contact Info Cards */
+        .contact-section { background: var(--light-bg); }
+        .contact-info-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+        .contact-info-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,0.1); }
+        .contact-info-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(245,166,35,0.15);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: var(--amber);
+            margin: 0 auto 20px;
+        }
+        .contact-info-card h4 { color: var(--navy); font-size: 1.2rem; margin-bottom: 12px; }
+        .contact-info-card p { color: var(--gray); font-size: 15px; line-height: 1.7; margin: 0; }
+        .contact-info-card a { color: var(--amber); text-decoration: none; }
+        .contact-info-card a:hover { text-decoration: underline; }
+        
+        /* Contact Form */
+        .contact-form-section { background: var(--white); }
+        .contact-form-wrapper {
+            background: var(--light-bg);
+            border-radius: 20px;
+            padding: 50px;
+        }
+        .form-group { margin-bottom: 24px; }
+        .form-label { color: var(--navy); font-weight: 500; margin-bottom: 8px; display: block; }
+        .form-control {
+            padding: 14px 18px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+        .form-control:focus {
+            border-color: var(--amber);
+            box-shadow: 0 0 0 4px rgba(245,166,35,0.1);
+            outline: none;
+        }
+        textarea.form-control { min-height: 150px; resize: vertical; }
+        .btn-submit {
+            background: var(--amber);
+            color: var(--navy);
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        .btn-submit:hover { background: var(--amber-dark); transform: translateY(-2px); }
+        .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+        
+        /* Map Section */
+        .map-section { padding: 0; }
+        .map-container {
+            height: 450px;
+            background: var(--light-bg);
+            position: relative;
+        }
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background: linear-gradient(135deg, #e0e7ff 0%, #d1e0ff 100%);
+        }
+        .map-placeholder i {
+            font-size: 60px;
+            color: var(--navy);
+            margin-bottom: 20px;
+        }
+        .map-placeholder p {
+            color: var(--navy);
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        /* FAQ Section */
+        .faq-section { background: var(--navy); }
+        .faq-section .section-title { color: var(--white); }
+        .faq-section .section-title strong { color: var(--amber); }
+        .accordion-item {
+            border: none;
+            margin-bottom: 16px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+        .accordion-button {
+            padding: 20px 24px;
+            font-weight: 600;
+            color: var(--navy);
+            background: var(--white);
+            border: none;
+            box-shadow: none;
+        }
+        .accordion-button:not(.collapsed) {
+            background: var(--light-bg);
+            color: var(--navy);
+            box-shadow: none;
+        }
+        .accordion-button:focus { box-shadow: none; border-color: transparent; }
+        .accordion-button::after {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%230d1f4e'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+        }
+        .accordion-body {
+            padding: 0 24px 20px;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #ffffff;
+            padding: 70px 0 0;
+            border-top: 3px solid var(--amber);
+        }
+        .footer-logo { height: 45px; width: auto; margin-bottom: 20px; margin-left: 0; display: block; object-fit: contain; }
+        @media (max-width: 575.98px) { .footer-logo { height: 38px; margin: 0 auto 15px; } }
+        .footer h4, .footer h5 {
+            color: var(--navy);
+            font-family: var(--font-heading);
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--amber);
+            display: inline-block;
+        }
+        .footer p, .footer-tagline {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.75;
+        }
+        .footer-links { list-style: none; padding: 0; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 0;
+        }
+        .footer-links a:hover { color: var(--amber); padding-left: 5px; }
+        .footer-links a i { color: var(--amber); margin-right: 10px; font-size: 12px; }
+        .footer-bottom {
+            background: var(--light-bg);
+            padding: 20px 0;
+            margin-top: 50px;
+            border-top: 1px solid rgba(13,31,78,0.1);
+        }
+        .footer-bottom p {
+            color: var(--gray);
+            font-size: 13px;
+            margin: 0;
+            text-align: center;
+        }
+        .footer .social-links a {
+            width: 38px;
+            height: 38px;
+            background: var(--light-bg);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy);
+            font-size: 15px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: 1px solid rgba(13,31,78,0.1);
+            margin-right: 10px;
+        }
+        .footer .social-links a:hover {
+            background: var(--amber);
+            color: var(--navy);
+            border-color: var(--amber);
+        }
+        .contact-info-footer { color: var(--gray); font-size: 14px; line-height: 1.8; }
+        .contact-info-footer i { color: var(--amber); margin-right: 10px; width: 16px; }
+        
+        /* Floating Buttons */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 28px;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+            z-index: 999;
+            animation: bounce 2s infinite;
+            transition: all 0.3s ease;
+        }
+        .whatsapp-btn:hover { transform: scale(1.1); color: var(--white); }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--amber);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy);
+            font-size: 20px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { background: var(--amber-dark); color: var(--navy); }
+        
+        /* Scroll Animations */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        
+        /* Mobile navbar - white background, navy text */
+        @media (max-width: 991.98px) {
+            .navbar-collapse {
+                background: #ffffff;
+                border: 1px solid rgba(13,31,78,0.1);
+                border-radius: 12px;
+                padding: 16px 20px;
+                margin-top: 12px;
+                box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            }
+            .nav-link {
+                color: var(--navy) !important;
+                padding: 10px 8px !important;
+                border-bottom: 1px solid rgba(13,31,78,0.06);
+            }
+            .nav-link:last-child { border-bottom: none; }
+            .navbar-logo { height: 42px; }
+            .contact-form-wrapper { padding: 30px; }
+        }
+        @media (max-width: 575.98px) {
+            .navbar { min-height: 65px; padding: 8px 0; }
+            .navbar-logo { height: 36px; }
+            .whatsapp-btn { width: 50px; height: 50px; font-size: 22px; bottom: 85px; right: 15px; }
+            .back-to-top { width: 40px; height: 40px; font-size: 16px; bottom: 20px; right: 15px; }
+            .form-control { font-size: 16px; }
+            .contact-info-card { margin-bottom: 20px; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 991.98px) {
+            .page-hero { padding: 140px 0 80px; }
+        }
+        @media (max-width: 767.98px) {
+            .page-hero { padding: 130px 0 70px; }
+        }
+        
+        /* Reduce motion for users who prefer it */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+            .reveal { opacity: 1 !important; transform: none !important; }
+        }
+        
+        /* Focus styles for keyboard navigation */
+        a:focus, button:focus, input:focus, select:focus, textarea:focus { outline: 3px solid var(--amber); outline-offset: 2px; }
+        
+        /* Global image responsiveness */
+        img { max-width: 100%; height: auto; }
+        
+        @media (max-width: 375.98px) {
+            .btn-primary-amber,
+            .btn-outline-white,
+            .btn-cta {
+                font-size: 14px;
+                padding: 11px 16px;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .hero-headline {
+                font-size: 1.8rem;
+            }
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/OLLYBEE OO1.png" alt="Ollybee Farms Logo" class="navbar-logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon" style="background-image: url('data:image/svg+xml,%3csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 30 30\'%3e%3cpath stroke=\'rgba%28255, 255, 255, 1%29\' stroke-linecap=\'round\' stroke-miterlimit=\'10\' stroke-width=\'2\' d=\'M4 7h22M4 15h22M4 23h22\'/%3e%3c/svg%3e');"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="hatchery.html">Hatchery</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="products.html" data-bs-toggle="dropdown" role="button">Products</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="products.html"><i class="fa-solid fa-fish me-2"></i>Fish Seeds & Fingerlings</a></li>
+                            <li><a class="dropdown-item" href="feeds.html"><i class="fa-solid fa-wheat-awn me-2"></i>Fish Feed</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="partners.html">Partners</a></li>
+                    <li class="nav-item"><a class="nav-link" href="sustainability.html">Sustainability</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+                </ul>
+                <a href="contact.html" class="btn-cta-nav">Get a Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-content reveal">
+                <h1>Contact <span>Us</span></h1>
+                <nav class="breadcrumb-nav">
+                    <a href="index.html">Home</a> / Contact
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Info Cards -->
+    <section class="contact-section section-padding">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-info-card reveal">
+                        <div class="contact-info-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h4>Phone</h4>
+                        <p>
+                            <a href="tel:+2349129027731">+234 912 902 7731</a>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-info-card reveal">
+                        <div class="contact-info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h4>Email</h4>
+                        <p>
+                            <a href="mailto:rsdofollybeefarms001@gmail.com">rsdofollybeefarms001@gmail.com</a><br>
+                            <a href="mailto:rsdofollybeefarms001@gmail.com">rsdofollybeefarms001@gmail.com</a>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-info-card reveal">
+                        <div class="contact-info-icon">
+                            <i class="fas fa-location-dot"></i>
+                        </div>
+                        <h4>Address</h4>
+                        <p>
+                            Ollybee Farms,<br>
+                            Isale Odo, Idiroko,<br>
+                            Ogun State, Nigeria
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="contact-info-card reveal">
+                        <div class="contact-info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h4>Working Hours</h4>
+                        <p>
+                            Monday - Sunday<br>
+                            8:00 AM - 6:00 PM<br>
+                            <span style="font-size: 13px; color: var(--amber);">Available throughout the week</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form & Map -->
+    <section class="contact-form-section section-padding">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6">
+                    <div class="reveal">
+                        <span class="section-eyebrow">Get in Touch</span>
+                        <h2 class="section-title">Send Us a <strong>Message</strong></h2>
+                        <p style="color: var(--gray); margin-bottom: 30px;">
+                            Have questions about our products or need a quote? Fill out the form below and we'll get back to you within 24 hours.
+                        </p>
+                        
+                        <div class="contact-form-wrapper">
+                            <form id="contactForm">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">Full Name *</label>
+                                            <input type="text" class="form-control" id="fullName" placeholder="Your name" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">Phone Number</label>
+                                            <input type="tel" class="form-control" id="phone" placeholder="Your phone">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Email Address *</label>
+                                    <input type="email" class="form-control" id="email" placeholder="your@email.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Subject *</label>
+                                    <select class="form-control" id="subject" required>
+                                        <option value="">Select a subject</option>
+                                        <option value="quote">Request a Quote</option>
+                                        <option value="order">Place an Order</option>
+                                        <option value="support">Technical Support</option>
+                                        <option value="partnership">Partnership Inquiry</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Message *</label>
+                                    <textarea class="form-control" id="message" placeholder="Tell us about your needs..." required></textarea>
+                                </div>
+                                <button type="submit" class="btn-submit">
+                                    <i class="fas fa-paper-plane" style="margin-right: 8px;"></i>Send Message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="reveal">
+                        <span class="section-eyebrow">Visit Us</span>
+                        <h2 class="section-title">Find Us on the <strong>Map</strong></h2>
+                        <p style="color: var(--gray); margin-bottom: 30px;">
+                            Our hatchery and main office is located in Isale Odo, Idiroko, Ogun State. You're welcome to visit during working hours.
+                        </p>
+                        
+                        <div class="map-container">
+                            <div class="map-placeholder">
+                                <i class="fas fa-map-location-dot"></i>
+                                <p>Ollybee Farms, Isale Odo, Idiroko, Ogun State, Nigeria</p>
+                                <p style="font-size: 14px; margin-top: 10px;">Coordinates: 7.3775° N, 3.9470° E</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <h5 style="color: var(--navy); margin-bottom: 12px;">Getting Here</h5>
+                            <p style="color: var(--gray); font-size: 14px; line-height: 1.7;">
+                                <i class="fas fa-car" style="color: var(--amber); margin-right: 8px;"></i>
+                                From Idiroko town, head towards Isale Odo area.<br>
+                                <i class="fas fa-bus" style="color: var(--amber); margin-right: 8px; margin-top: 8px;"></i>
+                                Public transport available from nearby towns to Isale Odo.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section section-padding">
+        <div class="container">
+            <div class="text-center reveal">
+                <span class="section-eyebrow">Common Questions</span>
+                <h2 class="section-title">Frequently Asked <strong>Questions</strong></h2>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-lg-8 mx-auto">
+                    <div class="accordion reveal" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    How do I place an order for fingerlings?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    You can place an order through our contact form, by calling us directly, or via WhatsApp. We'll discuss your requirements, provide a quote, and schedule a delivery date that works for you. Full payment is required to confirm your order.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    What is your delivery range?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Our delivery is one to two weeks after deposit. We deliver nationwide across all 36 states in Nigeria and also export to select West African countries.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    Do you provide pond management advice?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes! We offer free technical support to all our customers. This includes advice on pond preparation, stocking density, feeding schedules, and disease prevention. We also conduct monthly training workshops at our farm.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    What is your survival guarantee?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    We guarantee a <strong>95% survival rate</strong> on all live fish deliveries. We add extra mortality counts to every order to make sure your order is complete and survival is high. If you experience any issues beyond our guarantee, contact us immediately and we will make it right.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                    Can I visit your hatchery before ordering?
+                                </button>
+                            </h2>
+                            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Absolutely! We encourage potential customers to visit our facility. Please schedule your visit in advance so we can ensure someone is available to give you a tour and answer all your questions.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <img src="images/ollybee logo real (2).png" alt="Ollybee Farms Logo" class="footer-logo">
+                    <p class="footer-tagline">Innovating Aquaculture, Advancing Agriculture.</p>
+                    <div class="social-links mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-x-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="hatchery.html">Hatchery</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h4>Products</h4>
+                    <ul class="footer-links">
+                        <li><a href="products.html">Fingerlings</a></li>
+                        <li><a href="products.html">Juveniles</a></li>
+                        <li><a href="products.html">Smoked Fish</a></li>
+                        <li><a href="products.html">Table Size</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h4>Contact</h4>
+                    <div class="contact-info-footer">
+                        <p><i class="fas fa-location-dot"></i> Isale Odo, Idiroko, Ogun State, Nigeria</p>
+                        <p><i class="fas fa-phone"></i> +234 912 902 7731</p>
+                        <p><i class="fas fa-envelope"></i> rsdofollybeefarms001@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-divider"></div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Ollybee Farms. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <a href="https://wa.me/2347041512742" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="#" class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></a>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/convex-client.js"></script>
+    
+    <script>
+        // Scroll animations
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+        
+        // Back to top
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+        backToTop.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Form submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const btn = contactForm.querySelector('.btn-submit');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin" style="margin-right: 8px;"></i>Sending...';
+            
+            try {
+                const r = await convexMutation("functions/contact.js:submit", {
+                    name: document.getElementById('fullName').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value || undefined,
+                    subject: document.getElementById('subject').value,
+                    message: document.getElementById('message').value,
+                });
+                
+                btn.innerHTML = '<i class="fas fa-check" style="margin-right: 8px;"></i>Message Sent!';
+                btn.style.background = '#22c55e';
+                contactForm.reset();
+                
+                setTimeout(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-paper-plane" style="margin-right: 8px;"></i>Send Message';
+                    btn.style.background = '';
+                }, 3000);
+            } catch(e) {
+                btn.innerHTML = '<i class="fas fa-times" style="margin-right: 8px;"></i>Failed. Try again';
+                btn.style.background = '#ef4444';
+                setTimeout(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-paper-plane" style="margin-right: 8px;"></i>Send Message';
+                    btn.style.background = '';
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>

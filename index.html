@@ -1,0 +1,2438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ollybee Farms — Innovating Aquaculture, Advancing Agriculture</title>
+    <meta name="description" content="Ollybee Farms — Nigeria's premier fish hatchery since 1996. Supplying premium fingerlings, juveniles, and aquaculture solutions across West Africa.">
+    
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ollybeefarms.com/">
+    <meta property="og:title" content="Ollybee Farms — Premium Fish Hatchery & Aquaculture">
+    <meta property="og:description" content="Nigeria's trusted fish hatchery since 1996. Premium fingerlings, juveniles, fish feed, and smoked fish. Order today!">
+    <meta property="og:image" content="https://ollybeefarms.com/images/OLLYBEE%20OO1.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://ollybeefarms.com/">
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --navy: #0d1f4e;
+            --navy-dark: #0a3060;
+            --navy-darker: #091535;
+            --amber: #f5a623;
+            --amber-dark: #e09513;
+            --aqua: #00b4d8;
+            --white: #ffffff;
+            --light-bg: #f0f4ff;
+            --dark-text: #111111;
+            --gray: #6b7280;
+            --mid-gray: #6b7280;
+            --nav-bg: #ffffff;
+            --footer-bg: #ffffff;
+            --font-heading: 'Exo 2', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            color: var(--dark-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-top: 75px;
+        }
+        
+        @media (max-width: 575.98px) {
+            body {
+                padding-top: 65px;
+            }
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+        }
+        
+        /* ================================
+           NAVBAR - Corporate Mega-Menu
+           ================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            min-height: 80px;
+            padding-top: 12px;
+            padding-bottom: 12px;
+            align-items: center;
+            transition: all 0.3s ease;
+            background: #ffffff;
+            box-shadow: 0 2px 15px rgba(13,31,78,0.08);
+        }
+        
+        .navbar.scrolled {
+            background: #ffffff;
+            box-shadow: 0 2px 20px rgba(13,31,78,0.12);
+        }
+        
+        .navbar-logo {
+            height: 50px;
+            width: auto;
+            max-width: none !important;
+            display: block;
+            object-fit: contain;
+        }
+
+        .navbar-brand {
+            padding-top: 0;
+            padding-bottom: 0;
+            display: flex;
+            align-items: center;
+            line-height: 1;
+        }
+        
+        .nav-link {
+            color: var(--navy) !important;
+            font-weight: 500;
+            margin: 0 12px;
+            position: relative;
+            padding: 8px 0 !important;
+        }
+        
+        .navbar.scrolled .nav-link {
+            color: var(--navy) !important;
+        }
+        
+        .navbar-nav .nav-link {
+            color: var(--navy) !important;
+            font-weight: 600;
+        }
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--amber) !important;
+        }
+        
+        .navbar-nav .dropdown-toggle::after {
+            border-top-color: var(--navy);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--amber);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .btn-quote {
+            background: var(--amber);
+            color: var(--navy) !important;
+            padding: 10px 25px !important;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            border: 2px solid var(--amber);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-quote:hover {
+            background: var(--amber-dark);
+            transform: translateY(-2px);
+        }
+        
+        /* Mobile Menu */
+        .navbar-toggler {
+            border-color: rgba(13,31,78,0.3);
+            color: var(--navy) !important;
+        }
+        
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%230d1f4e' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+        
+        .navbar.scrolled .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%230d1f4e' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+        
+        /* Mobile navbar - white background, navy text */
+        @media (max-width: 991.98px) {
+            .navbar-collapse {
+                background: #ffffff;
+                border: 1px solid rgba(13,31,78,0.1);
+                border-radius: 12px;
+                padding: 16px 20px;
+                margin-top: 12px;
+                box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            }
+            .nav-link {
+                color: var(--navy) !important;
+                padding: 10px 8px !important;
+                border-bottom: 1px solid rgba(13,31,78,0.06);
+            }
+            .nav-link:last-child {
+                border-bottom: none;
+            }
+            .dropdown-menu {
+                background: var(--light-bg) !important;
+                border: none;
+                border-radius: 8px;
+                box-shadow: none;
+                padding: 8px 0;
+                margin-left: 15px;
+            }
+            .dropdown-item {
+                color: var(--navy) !important;
+                font-size: 14px;
+                padding: 9px 16px;
+            }
+            .dropdown-item:hover {
+                color: var(--amber) !important;
+                background: transparent;
+            }
+            .btn-cta-nav {
+                display: block;
+                text-align: center;
+                margin-top: 12px;
+                width: 100%;
+            }
+            .navbar-logo {
+                height: 42px;
+            }
+        }
+        @media (max-width: 575.98px) {
+            .navbar {
+                min-height: 65px;
+                padding: 8px 0;
+            }
+            .navbar-logo {
+                height: 36px;
+            }
+        }
+        
+        /* Dropdown Menu Styling */
+        .dropdown-menu {
+            background: #ffffff;
+            border-top: 3px solid var(--amber);
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 8px 30px rgba(13,31,78,0.12);
+            min-width: 220px;
+            padding: 10px 0;
+            margin-top: 0;
+        }
+        .dropdown-item {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            color: var(--navy);
+            padding: 10px 24px;
+            border-left: 3px solid transparent;
+            transition: all 0.2s ease;
+        }
+        .dropdown-item:hover,
+        .dropdown-item.active {
+            color: var(--amber);
+            border-left-color: var(--amber);
+            background: var(--light-bg);
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        
+        .hero-corporate {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--white) 0%, var(--light-bg) 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 120px;
+            padding-bottom: 60px;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M100,20 Q120,50 100,80 Q80,50 100,20' fill='rgba(13,31,78,0.03)'/%3E%3C/svg%3E");
+            background-size: 200px 200px;
+            opacity: 0.8;
+        }
+        
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            line-height: 1.2;
+            color: var(--navy);
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+        
+        .hero-content h1 span {
+            color: var(--amber);
+        }
+        
+        .hero-content p {
+            color: var(--dark-text);
+            font-size: 18px;
+            max-width: 500px;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+        
+        .btn-primary-amber {
+            background: var(--amber);
+            color: var(--navy);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            margin-right: 15px;
+            border: 2px solid var(--amber);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary-amber:hover {
+            background: var(--amber-dark);
+            border-color: var(--amber-dark);
+            color: var(--navy);
+        }
+        
+        .btn-outline-white {
+            background: transparent;
+            color: var(--navy);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            border: 2px solid var(--navy);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-white:hover {
+            color: var(--white);
+        }
+        
+        .hero-image {
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,180,216,0.3);
+            overflow: hidden;
+        }
+        
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Hero Visual & Corporate Image Styling */
+        .hero-visual {
+            position: relative;
+            text-align: center;
+        }
+        
+        .hero-image-corporate {
+            width: 100%;
+            max-width: 700px;
+            height: auto;
+            max-height: 750px;
+            object-fit: contain;
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Wave SVG */
+        .wave-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            line-height: 0;
+        }
+        
+        .wave-bottom svg {
+            display: block;
+            width: 100%;
+            height: 100px;
+        }
+        
+        .wave-bottom path:first-child {
+            fill: var(--navy) !important;
+        }
+        
+        .wave-bottom path:last-child {
+            fill: rgba(13,31,78,0.5) !important;
+        }
+        
+        /* Section Styles */
+        .section-padding {
+            padding: 90px 0;
+        }
+        @media (max-width: 991.98px) {
+            .section-padding { padding: 70px 0; }
+        }
+        @media (max-width: 767.98px) {
+            .section-padding { padding: 55px 0; }
+        }
+        @media (max-width: 575.98px) {
+            .section-padding { padding: 40px 0; }
+        }
+        
+        .eyebrow {
+            color: var(--amber);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 500;
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--navy);
+            margin-bottom: 15px;
+        }
+        
+        .section-title strong {
+            color: var(--amber);
+        }
+        
+        .title-underline {
+            width: 60px;
+            height: 4px;
+            background: var(--amber);
+            margin: 0 auto 40px;
+        }
+        
+        /* ================================
+           MISSION STATEMENT STRIP
+           ================================ */
+        .mission-strip {
+            padding: 80px 0 140px;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+            margin-bottom: -60px;
+            background: var(--navy);
+        }
+        @media (max-width: 767.98px) {
+            .mission-strip {
+                clip-path: none;
+                padding: 60px 0 70px;
+                margin-bottom: 0;
+            }
+            .mission-headline {
+                font-size: clamp(1.5rem, 5vw, 2rem);
+            }
+        }
+        
+        .mission-headline {
+            font-family: 'Exo 2', sans-serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            font-weight: 800;
+            color: white;
+            line-height: 1.3;
+            margin-bottom: 24px;
+        }
+        .mission-headline em {
+            color: #f5a623;
+            font-style: italic;
+        }
+        
+        .mission-body {
+            color: rgba(255,255,255,0.75);
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 700px;
+        }
+        
+        .about-section .section-title {
+            color: var(--white);
+        }
+        
+        .about-section .feature-row h5 {
+            color: var(--white);
+        }
+        
+        .about-section .feature-icon {
+            background: rgba(245,166,35,0.2);
+            color: var(--amber);
+        }
+        
+        .about-image {
+            border-left: 6px solid var(--amber);
+            border-radius: 12px;
+            overflow: hidden;
+            transform: rotate(-2deg);
+            transition: transform 0.3s ease;
+        }
+        
+        .about-image:hover {
+            transform: rotate(0deg);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .feature-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(245,166,35,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--amber);
+            font-size: 20px;
+        }
+        
+        .btn-outline-navy {
+            background: transparent;
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            border: 2px solid var(--white);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-navy:hover {
+            background: var(--white);
+            color: var(--navy);
+        }
+        
+        /* ================================
+           WHY CHOOSE OLLYBEE SECTION
+           ================================ */
+        .why-choose-section {
+            background: var(--white);
+            padding: 100px 0;
+        }
+        
+        .why-card {
+            text-align: center;
+            padding: 40px 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .why-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .why-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(245,166,35,0.12);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: #f5a623;
+            margin: 0 auto 24px;
+            transition: all 0.3s ease;
+        }
+        
+        .why-card:hover .why-icon {
+            background: #f5a623;
+            color: var(--navy);
+        }
+        
+        .why-card h3 {
+            font-family: 'Exo 2', sans-serif;
+            font-size: 22px;
+        }
+        
+        .stats-section {
+            background: var(--navy);
+            position: relative;
+            overflow: hidden;
+            padding: 80px 0;
+        }
+        .stats-section .stat-number {
+            color: var(--amber);
+        }
+        
+        .stats-section .stat-label {
+            color: var(--white);
+        }
+        
+        .stat-item:not(:last-child)::after {
+            background: rgba(13,31,78,0.2);
+        }
+        
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: 0;
+            right: 0;
+            height: 50px;
+            background: linear-gradient(to bottom right, transparent 49%, var(--navy) 50%);
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .stat-number {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 800;
+            display: block;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+            display: block;
+        }
+        
+        .stat-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 40px;
+            width: 1px;
+        }
+        
+        .product-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(13,31,78,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(13,31,78,0.12);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 10;
+        }
+        
+        .badge-bestseller {
+            background: var(--amber);
+            color: var(--navy);
+        }
+        
+        .badge-new {
+            background: var(--aqua);
+            color: var(--white);
+        }
+        
+        .product-image {
+            height: 220px;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-content {
+            padding: 25px;
+        }
+        
+        .product-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(245,166,35,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            color: var(--amber);
+            font-size: 20px;
+        }
+        
+        .product-content h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--navy);
+        }
+        
+        .product-content p {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .btn-amber {
+            background: var(--amber);
+            color: var(--navy);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-amber:hover {
+            background: var(--navy);
+            color: var(--amber);
+        }
+        
+        .products-section {
+            background: linear-gradient(180deg, var(--white) 0%, var(--light-bg) 100%);
+        }
+        
+        /* CEO Spotlight Section */
+        .ceo-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #0d1f4e 0%, #1a365d 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ceo-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .ceo-image-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .ceo-image {
+            width: 350px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .ceo-accent-amber {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: var(--amber);
+            border-radius: 50%;
+            top: -20px;
+            left: -20px;
+            z-index: 1;
+        }
+        
+        .ceo-accent-aqua {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: var(--aqua);
+            border-radius: 50%;
+            bottom: 40px;
+            right: -20px;
+            z-index: 1;
+        }
+        
+        .ceo-quote-mark {
+            font-size: 80px;
+            color: var(--amber);
+            line-height: 1;
+            margin-bottom: -30px;
+            font-family: Georgia, serif;
+        }
+        
+        .ceo-message {
+            font-size: 18px;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.9);
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+        
+        .ceo-signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 32px;
+            color: var(--amber);
+            margin-bottom: 5px;
+        }
+        
+        .ceo-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 5px;
+        }
+        
+        .ceo-title {
+            font-size: 14px;
+            color: rgba(255,255,255,0.6);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        /* Partners Teaser Section */
+        .partners-teaser {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+            position: relative;
+        }
+        
+        /* News Section */
+        .news-section {
+            background: var(--light-bg);
+        }
+        
+        .news-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(13,31,78,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(13,31,78,0.15);
+        }
+        
+        .news-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .news-card:hover .news-image img {
+            transform: scale(1.05);
+        }
+        
+        .news-content {
+            padding: 25px;
+        }
+        
+        .news-date {
+            font-size: 12px;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+        
+        .news-category {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(245,166,35,0.1);
+            color: var(--amber);
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+        
+        .news-title {
+            font-size: 18px;
+            color: var(--navy);
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .news-excerpt {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+        
+        .news-link {
+            color: var(--amber);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .news-link:hover {
+            gap: 10px;
+        }
+        
+        /* CTA Banner */
+        .cta-banner {
+            background: linear-gradient(135deg, var(--amber) 0%, var(--amber-dark) 100%);
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .cta-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--navy);
+            margin-bottom: 15px;
+        }
+        
+        .cta-text {
+            font-size: 18px;
+            color: rgba(13,31,78,0.8);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn-cta {
+            background: var(--navy);
+            color: var(--white);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-cta:hover {
+            background: var(--navy-dark);
+            transform: translateY(-2px);
+        }
+        
+        /* Gallery Section */
+        .gallery-section {
+            background: var(--white);
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(13,31,78,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-overlay i {
+            color: var(--amber);
+            font-size: 24px;
+        }
+        
+        /* Testimonials Section */
+        .testimonials-section {
+            background: linear-gradient(135deg, var(--light-bg) 0%, var(--white) 100%);
+            padding: 100px 0;
+        }
+        
+        .testimonials-carousel {
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            padding-bottom: 20px;
+            scrollbar-width: none;
+        }
+        
+        .testimonials-carousel::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .testimonial-card {
+            flex: 0 0 350px;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(13,31,78,0.08);
+        }
+        
+        .testimonial-quote {
+            color: var(--amber);
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--dark-text);
+            margin-bottom: 25px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+        
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            font-size: 16px;
+            color: var(--navy);
+            margin-bottom: 3px;
+        }
+        
+        .author-info span {
+            font-size: 13px;
+            color: var(--gray);
+        }
+        
+        .stars {
+            color: var(--amber);
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            background: var(--navy);
+            position: relative;
+        }
+        .contact-section .section-title {
+            color: var(--white);
+        }
+        .contact-section .section-title strong {
+            color: var(--amber);
+        }
+        .contact-section .contact-info-item h4 {
+            color: var(--white);
+        }
+        .contact-section .contact-info-item p {
+            color: rgba(255,255,255,0.8);
+        }
+        .contact-section .contact-icon {
+            background: rgba(245,166,35,0.15);
+            color: var(--amber);
+        }
+        .contact-section .social-links a {
+            background: rgba(255,255,255,0.1);
+            color: var(--white);
+        }
+        .contact-section .social-links a:hover {
+            background: var(--amber);
+            color: var(--navy);
+        }
+        
+        .contact-form {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .contact-form .section-title {
+            color: var(--navy);
+        }
+        .contact-form .section-title strong {
+            color: var(--amber);
+        }
+        
+        .form-control-custom {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid rgba(13,31,78,0.1);
+            border-radius: 10px;
+            font-family: var(--font-body);
+            font-size: 15px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+        
+        .form-control-custom:focus {
+            outline: none;
+            border-color: var(--amber);
+        }
+        
+        .form-control-custom.is-valid {
+            border-color: #28a745;
+        }
+        
+        .form-control-custom.is-invalid {
+            border-color: #dc3545;
+        }
+        
+        textarea.form-control-custom {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .btn-submit {
+            background: var(--amber);
+            color: var(--navy);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .btn-submit:hover {
+            background: var(--amber-dark);
+        }
+        
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(245,166,35,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--amber);
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        
+        .contact-info-item h4 {
+            font-size: 16px;
+            color: var(--navy);
+            margin-bottom: 5px;
+        }
+        
+        .contact-info-item p {
+            font-size: 15px;
+            color: var(--gray);
+            margin: 0;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy);
+            background: var(--light-bg);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .social-links a:hover {
+            background: var(--amber);
+            color: var(--navy);
+        }
+        
+        .map-container {
+            border-radius: 12px;
+            overflow: hidden;
+            height: 300px;
+            margin-top: 30px;
+            border: 2px solid rgba(245,166,35,0.2);
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        
+        .contact-section .btn-submit {
+            background: var(--amber);
+            color: var(--navy);
+            border: none;
+            padding: 16px 40px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 16px;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        .contact-section .btn-submit:hover {
+            background: var(--amber-dark);
+            transform: translateY(-2px);
+        }
+        
+        /* Footer */
+        .footer {
+            background: #ffffff;
+            padding: 70px 0 0;
+            border-top: 3px solid var(--amber);
+        }
+        
+        .footer-logo {
+            height: 45px;
+            width: auto;
+            margin-bottom: 20px;
+            margin-left: 0;
+            display: block;
+            object-fit: contain;
+        }
+        
+        @media (max-width: 575.98px) {
+            .footer-logo {
+                height: 38px;
+                margin: 0 auto 15px;
+            }
+        }
+        
+        .footer h4,
+        .footer h5 {
+            color: var(--navy);
+            font-family: var(--font-heading);
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--amber);
+            display: inline-block;
+        }
+        
+        .footer p,
+        .footer-tagline {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.75;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 0;
+        }
+        
+        .footer-links a:hover {
+            color: var(--amber);
+            padding-left: 5px;
+        }
+        
+        .footer-links a i {
+            color: var(--amber);
+            margin-right: 10px;
+            font-size: 12px;
+        }
+        
+        .footer-bottom {
+            background: var(--light-bg);
+            padding: 20px 0;
+            margin-top: 50px;
+            border-top: 1px solid rgba(13,31,78,0.1);
+        }
+        
+        .footer-bottom p {
+            color: var(--gray);
+            font-size: 13px;
+            margin: 0;
+            text-align: center;
+        }
+        
+        .footer .social-links a {
+            width: 38px;
+            height: 38px;
+            background: var(--light-bg);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy);
+            font-size: 15px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: 1px solid rgba(13,31,78,0.1);
+            margin-right: 10px;
+        }
+        
+        .footer .social-links a:hover {
+            background: var(--amber);
+            color: var(--navy);
+            border-color: var(--amber);
+        }
+        
+        .contact-info-footer {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        
+        .contact-info-footer i {
+            color: var(--amber);
+            margin-right: 10px;
+            width: 16px;
+        }
+        
+        /* Floating Buttons */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--amber);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 28px;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(245,166,35,0.4);
+            z-index: 999;
+            animation: bounce 2s infinite;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-btn:hover {
+            background: var(--amber-dark);
+            transform: scale(1.1);
+        }
+        
+        .whatsapp-btn::before {
+            content: 'Chat with us';
+            position: absolute;
+            right: 70px;
+            background: var(--navy);
+            color: var(--white);
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        
+        .whatsapp-btn:hover::before {
+            opacity: 1;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--navy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--amber);
+            font-size: 20px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: var(--amber);
+            color: var(--navy);
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Reduce motion for users who prefer it */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+        
+        /* Focus styles for keyboard navigation */
+        a:focus,
+        button:focus,
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: 3px solid var(--amber);
+            outline-offset: 2px;
+        }
+        
+        /* Global image responsiveness */
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        /* Responsive */
+        @media (max-width: 991.98px) {
+            .hero {
+                padding-top: 100px;
+                text-align: center;
+            }
+            
+            .hero-corporate {
+                min-height: auto;
+                padding-top: 80px;
+                padding-bottom: 50px;
+                text-align: center;
+            }
+            
+            .hero-content p,
+            .hero-sub {
+                margin-left: auto;
+                margin-right: auto;
+                max-width: 480px;
+            }
+            
+            .hero-image {
+                margin-top: 40px;
+            }
+            
+            .hero-image-corporate {
+                max-width: 420px;
+                height: auto;
+                margin-top: 40px;
+                display: block;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+            
+            .stat-item:not(:last-child)::after {
+                display: none;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .about-image {
+                transform: rotate(0deg) !important;
+                margin-bottom: 30px;
+            }
+        }
+        
+        @media (max-width: 767.98px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .ceo-image {
+                width: 280px;
+                height: 320px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonial-card {
+                flex: 0 0 300px;
+            }
+        }
+        
+        @media (max-width: 375.98px) {
+            .btn-primary-amber,
+            .btn-outline-white,
+            .btn-cta {
+                font-size: 14px;
+                padding: 11px 16px;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .hero-headline {
+                font-size: 1.8rem;
+            }
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/OLLYBEE OO1.png" alt="Ollybee Farms Logo" class="navbar-logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="hatchery.html">Hatchery</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="products.html" data-bs-toggle="dropdown" role="button">Products</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="products.html"><i class="fa-solid fa-fish me-2"></i>Fish Seeds & Fingerlings</a></li>
+                            <li><a class="dropdown-item" href="feeds.html"><i class="fa-solid fa-wheat-awn me-2"></i>Fish Feed</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="partners.html">Partners</a></li>
+                    <li class="nav-item"><a class="nav-link" href="sustainability.html">Sustainability</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <a href="contact.html" class="btn-cta-nav btn-quote">Get a Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-corporate">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <div class="hero-content reveal">
+                        <span class="eyebrow">Nigeria's #1 Fish Hatchery</span>
+                        <h1 class="hero-headline">
+                            Supplying the <em>Strongest</em><br>
+                            Fish Seeds in Nigeria.
+                        </h1>
+                        <p class="hero-sub">
+                            From our hatchery to your pond — Ollybee Farms breeds and 
+                            supplies premium fingerlings and juveniles across Nigeria 
+                            and West Africa. Built on 28 years of aquaculture excellence.
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="products.html" class="btn-primary-amber">Explore Products</a>
+                            <a href="https://wa.me/2347041512742?text=Hello%20Ollybee%20Farms%2C%20I%27d%20like%20to%20order%20fingerlings." target="_blank" class="btn-outline-white"><i class="fa-brands fa-whatsapp me-2"></i>Order Fingerlings</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="hero-visual reveal">
+                        <img src="images/farm_overview_hq.jpg" alt="Ollybee Farms Hatchery" class="hero-image-corporate">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Layered SVG waves -->
+        <div class="wave-bottom">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path fill="rgba(0,180,216,0.3)" d="M0,60 C360,100 720,40 1080,80 C1260,100 1380,70 1440,60 L1440,120 L0,120 Z"></path>
+                <path fill="#0d1f4e" d="M0,80 C240,120 480,60 720,90 C960,120 1200,50 1440,80 L1440,120 L0,120 Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Mission Statement Section -->
+    <section id="mission" class="mission-strip">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 reveal">
+                    <h2 class="mission-headline">
+                        <em>Innovating Aquaculture,</em> Advancing Agriculture
+                    </h2>
+                    <p class="mission-body">
+                        Ollybee Farms is an aquaculture-focused agricultural enterprise dedicated to the production of quality fish seeds and sustainable farming solutions for farmers across Nigeria. Established in 1996 by Mr. Olaide Badru, we specialize in catfish breeding and also raise pangasius, tilapia, heterotis, pacu, common carp, and snakehead fish.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-6 col-md-3">
+                    <div class="stat-item reveal">
+                        <span class="stat-number" data-target="1996" data-suffix="">0</span>
+                        <span class="stat-label">Year Established</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item reveal">
+                        <span class="stat-number" data-target="6" data-suffix="+">0</span>
+                        <span class="stat-label">Species Available</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item reveal">
+                        <span class="stat-number" data-target="28" data-suffix="+">0</span>
+                        <span class="stat-label">Years of Experience</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-item reveal">
+                        <span class="stat-number" data-target="100" data-suffix="%">0</span>
+                        <span class="stat-label">Quality Guaranteed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section section-padding">
+        <div class="container">
+            <div class="text-center reveal">
+                <span class="eyebrow">What We Offer</span>
+                <h2 class="section-title">Our Fish <strong>Species</strong></h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="row g-4 mt-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="product-card reveal">
+                        <span class="product-badge badge-bestseller">Best Seller</span>
+                        <div class="product-image">
+                            <img src="images/cat fish fingerlings.jpg" alt="African Catfish">
+                        </div>
+                        <div class="product-content">
+                            <div class="product-icon"><i class="fas fa-fish-fins"></i></div>
+                            <h3>African Catfish<br>(Hybrid, Clarias, Heterobranchus)</h3>
+                            <p>Our most popular species — raised in clean, aerated ponds with a thoughtfully balanced diet combining natural pond nutrients and high-nutrient, sustainable pelleted feed for firm, flavorful flesh.</p>
+                            <a href="https://wa.me/2347041512742?text=Hello%20Ollybee%20Farms%2C%20I%27m%20interested%20in%20ordering%20fingerlings.%20Please%20send%20me%20more%20details." target="_blank" class="btn-amber"><i class="fa-brands fa-whatsapp me-2"></i>Order via WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="product-card reveal">
+                        <div class="product-image">
+                            <img src="images/RED TILAPIA.jpg" alt="Nile Tilapia">
+                        </div>
+                        <div class="product-content">
+                            <div class="product-icon"><i class="fas fa-fish"></i></div>
+                            <h3>Red Tilapia</h3>
+                            <p>Fast-growing and highly nutritious, our tilapia are ideal for families, restaurants, and bulk buyers.</p>
+                            <a href="https://wa.me/2347041512742?text=Hello%20Ollybee%20Farms%2C%20I%27m%20interested%20in%20ordering%20fingerlings.%20Please%20send%20me%20more%20details." target="_blank" class="btn-amber"><i class="fa-brands fa-whatsapp me-2"></i>Order via WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="product-card reveal">
+                        <span class="product-badge badge-new">New</span>
+                        <div class="product-image">
+                            <img src="images/HETEROTIS NILOTICUS.jpg" alt="Heterotis Niloticus">
+                        </div>
+                        <div class="product-content">
+                            <div class="product-icon"><i class="fas fa-fire"></i></div>
+                            <h3>Heterotis niloticus</h3>
+                            <p>Hardy, fast-growing species that thrive with minimal commercial feed inputs, maximizing farmer profitability through low production costs and high market demand.</p>
+                            <a href="https://wa.me/2347041512742?text=Hello%20Ollybee%20Farms%2C%20I%27m%20interested%20in%20ordering%20fingerlings.%20Please%20send%20me%20more%20details." target="_blank" class="btn-amber"><i class="fa-brands fa-whatsapp me-2"></i>Order via WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="product-card reveal">
+                        <div class="product-image">
+                            <img src="images/HETEROTIS FINGERLINGS.jpg" alt="Live Fish Fingerlings">
+                        </div>
+                        <div class="product-content">
+                            <div class="product-icon"><i class="fas fa-water"></i></div>
+                            <h3>Live Fish (Fingerlings & Juveniles)</h3>
+                            <p>Supply your own pond — we provide healthy fingerlings and juveniles for fish farmers across Nigeria.</p>
+                            <a href="https://wa.me/2347041512742?text=Hello%20Ollybee%20Farms%2C%20I%27m%20interested%20in%20ordering%20fingerlings.%20Please%20send%20me%20more%20details." target="_blank" class="btn-amber"><i class="fa-brands fa-whatsapp me-2"></i>Order via WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CEO Spotlight Section -->
+    <section class="ceo-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-4 mb-lg-0 text-center">
+                    <div class="ceo-image-wrapper reveal">
+                        <div class="ceo-accent-amber"></div>
+                        <div class="ceo-accent-aqua"></div>
+                        <img src="images/ceo pic.jpg" alt="Mr. Olaide Badru - CEO of Ollybee Farms" class="ceo-image">
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="reveal">
+                        <div class="ceo-quote-mark">"</div>
+                        <p class="ceo-message">
+                            At Ollybee Farms, we believe that quality starts from the seed. For over 28 years, I have dedicated my life to building a hatchery that Nigerian farmers can trust. Our commitment to excellence, sustainability, and farmer success drives everything we do.
+                        </p>
+                        <div class="ceo-signature">Olaide Badru</div>
+                        <div class="ceo-name">Mr. Olaide Badru</div>
+                        <div class="ceo-title">Founder & CEO, Ollybee Farms</div>
+                        <a href="about.html" class="btn-outline-white mt-4" style="margin-top: 30px; display: inline-block;">Read Full Story</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Section -->
+    <section class="why-choose-section section-padding">
+        <div class="container">
+            <div class="text-center reveal">
+                <span class="eyebrow">Our Advantages</span>
+                <h2 class="section-title">Why Choose <strong>Ollybee</strong></h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="row g-4 mt-2">
+                <div class="col-md-4">
+                    <div class="why-card reveal">
+                        <div class="why-icon"><i class="fas fa-certificate"></i></div>
+                        <h3>Certified Quality</h3>
+                        <p>Our fingerlings and juveniles are bred under strict quality control standards, ensuring healthy, disease-free fish seeds for your farm.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="why-card reveal">
+                        <div class="why-icon"><i class="fas fa-truck-fast"></i></div>
+                        <h3>Nationwide Delivery</h3>
+                        <p>From Lagos to Kano, we deliver healthy live fish across Nigeria with specialized transportation that ensures maximum survival rates.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="why-card reveal">
+                        <div class="why-icon"><i class="fas fa-headset"></i></div>
+                        <h3>Farmer Support</h3>
+                        <p>Get expert guidance from our experienced team. We provide technical support, feeding advice, and pond management tips to help you succeed.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Teaser Section -->
+    <section class="partners-teaser section-padding">
+        <div class="container">
+            <div class="text-center mb-5 reveal">
+                <span class="eyebrow" style="color: var(--amber);">Quality Assured</span>
+                <h2 class="section-title" style="color: var(--white);">Premium <strong>Feed Brands</strong> We Distribute</h2>
+                <div class="title-underline mx-auto" style="background: linear-gradient(90deg, var(--amber) 0%, var(--aqua) 100%);"></div>
+                <p style="color: rgba(255,255,255,0.75);">Every feed is Ollybee Certified — tested on our live fish before distribution to your farm.</p>
+            </div>
+            <div class="row g-4 justify-content-center align-items-center">
+                <div class="col-6 col-md-3 text-center reveal">
+                    <div style="background: rgba(255,255,255,0.05); border-radius: 12px; padding: 30px 20px; border: 1px solid rgba(255,255,255,0.1);">
+                        <img src="images/adm-logo.png" alt="ADM" style="max-height: 40px; opacity: 0.8;" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=font-size:18px;font-weight:700;color:var(--white);>ADM</span>';">
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 text-center reveal">
+                    <div style="background: rgba(255,255,255,0.05); border-radius: 12px; padding: 30px 20px; border: 1px solid rgba(255,255,255,0.1);">
+                        <img src="images/skretting-logo.png" alt="Skretting" style="max-height: 40px; opacity: 0.8;" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=font-size:18px;font-weight:700;color:var(--white);>Skretting</span>';">
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 text-center reveal">
+                    <div style="background: rgba(255,255,255,0.05); border-radius: 12px; padding: 30px 20px; border: 1px solid rgba(255,255,255,0.1);">
+                        <img src="images/olam-logo.png" alt="Olam Agri" style="max-height: 40px; opacity: 0.8;" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=font-size:18px;font-weight:700;color:var(--white);>Olam Agri</span>';">
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 text-center reveal">
+                    <div style="background: rgba(255,255,255,0.05); border-radius: 12px; padding: 30px 20px; border: 1px solid rgba(255,255,255,0.1);">
+                        <img src="images/prime-logo.png" alt="Prime" style="max-height: 40px; opacity: 0.8;" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=font-size:18px;font-weight:700;color:var(--white);>Prime</span>';">
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5 reveal">
+                <a href="feeds.html" class="btn-primary-amber">View All Feed Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="news-section section-padding">
+        <div class="container">
+            <div class="text-center reveal">
+                <span class="eyebrow">News & Insights</span>
+                <h2 class="section-title">Latest From <strong>Ollybee</strong></h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="row g-4 mt-2">
+                <div class="col-md-4">
+                    <div class="news-card reveal">
+                        <div class="news-image">
+                            <img src="https://placehold.co/400x200/0d1f4e/f5a623?text=Hatchery+News" alt="Hatchery News">
+                        </div>
+                        <div class="news-content">
+                            <div class="news-date">January 15, 2025</div>
+                            <span class="news-category">News</span>
+                            <h3 class="news-title">Expanding Our Hatchery Capacity for 2025</h3>
+                            <p class="news-excerpt">Ollybee Farms announces a major expansion to meet growing demand for quality fingerlings across Nigeria.</p>
+                            <a href="news.html" class="news-link">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="news-card reveal">
+                        <div class="news-image">
+                            <img src="https://placehold.co/400x200/0a3060/00b4d8?text=Aquaculture+Tips" alt="Aquaculture Tips">
+                        </div>
+                        <div class="news-content">
+                            <div class="news-date">January 8, 2025</div>
+                            <span class="news-category">Insights</span>
+                            <h3 class="news-title">5 Tips for Maximizing Your Fish Yield</h3>
+                            <p class="news-excerpt">Expert advice from our team on pond management, feeding schedules, and water quality maintenance.</p>
+                            <a href="news.html" class="news-link">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="news-card reveal">
+                        <div class="news-image">
+                            <img src="https://placehold.co/400x200/f5a623/0d1f4e?text=Partnership" alt="Partnership News">
+                        </div>
+                        <div class="news-content">
+                            <div class="news-date">December 20, 2024</div>
+                            <span class="news-category">Partnership</span>
+                            <h3 class="news-title">Partnering with Local Farmers</h3>
+                            <p class="news-excerpt">New partnership program to support small-scale fish farmers with quality seeds and technical support.</p>
+                            <a href="news.html" class="news-link">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner">
+        <div class="container">
+            <div class="cta-content reveal">
+                <h2 class="cta-title">Ready to Start Your Fish Farm?</h2>
+                <p class="cta-text">Contact us today to discuss your needs. Whether you're starting a new pond or expanding your existing farm, we're here to help.</p>
+                <a href="https://wa.me/2347041512742?text=Hello%20Ollybee%20Farms%2C%20I%27d%20like%20to%20get%20a%20free%20quote." target="_blank" class="btn-cta"><i class="fa-brands fa-whatsapp me-2"></i>Get a Free Quote via WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section section-padding">
+        <div class="container">
+            <div class="text-center reveal">
+                <h2 class="section-title">From Our <strong>Farm</strong></h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="row g-4 mt-5">
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="gallery-item reveal">
+                        <img src="images/PANGASIUS.jpg" alt="Fish Pond">
+                        <div class="gallery-overlay"><i class="fas fa-magnifying-glass-plus"></i></div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="gallery-item reveal">
+                        <img src="images/AFRICAN KNIFE FISH (EJA OSAN).jpg" alt="Harvest Day">
+                        <div class="gallery-overlay"><i class="fas fa-magnifying-glass-plus"></i></div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="gallery-item reveal">
+                        <img src="images/PANGASIUS 2.jpg" alt="Farm Facility">
+                        <div class="gallery-overlay"><i class="fas fa-magnifying-glass-plus"></i></div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="gallery-item reveal">
+                        <img src="images/HETEROTIS NILOTICUS BETTER.jpg" alt="Fish Packaging">
+                        <div class="gallery-overlay"><i class="fas fa-magnifying-glass-plus"></i></div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="gallery-item reveal">
+                        <img src="images/RED BELLY PACU 2.jpg" alt="Fish Feed">
+                        <div class="gallery-overlay"><i class="fas fa-magnifying-glass-plus"></i></div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="gallery-item reveal">
+                        <img src="images/COMMON CARP2.jpg" alt="Team at Work">
+                        <div class="gallery-overlay"><i class="fas fa-magnifying-glass-plus"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials-section">
+        <div class="container">
+            <div class="text-center reveal">
+                <h2 class="section-title">What Our <strong>Clients Say</strong></h2>
+                <div class="title-underline"></div>
+                <p style="color: var(--gray); margin-bottom: 10px;">Real reviews from our customers</p>
+            </div>
+            <div class="testimonials-carousel mt-4" id="testimonialsContainer">
+                <!-- Loaded dynamically from Convex -->
+            </div>
+            <div class="text-center mt-4 reveal">
+                <button class="btn-primary-amber" onclick="openReviewModal()"><i class="fas fa-star me-2"></i>Write a Review</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Review Modal -->
+    <div class="modal fade" id="reviewModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border: none; border-radius: 16px;">
+                <div class="modal-header" style="border: none; padding-bottom: 0;">
+                    <h5 class="modal-title" style="font-family: var(--font-heading); font-weight: 700;">Write a Review</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" style="padding: 20px 24px;">
+                    <form id="reviewForm">
+                        <div class="text-center mb-3">
+                            <label style="font-size: 14px; color: var(--gray); display: block; margin-bottom: 8px;">Your Rating</label>
+                            <div class="star-rating" style="font-size: 32px; cursor: pointer;">
+                                <i class="far fa-star" data-star="1"></i>
+                                <i class="far fa-star" data-star="2"></i>
+                                <i class="far fa-star" data-star="3"></i>
+                                <i class="far fa-star" data-star="4"></i>
+                                <i class="far fa-star" data-star="5"></i>
+                            </div>
+                            <input type="hidden" id="reviewRating" value="0">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Your Name</label>
+                            <input type="text" class="form-control" id="reviewName" placeholder="e.g., John D." required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Your Review</label>
+                            <textarea class="form-control" id="reviewMessage" rows="3" placeholder="Share your experience with Ollybee Farms..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-amber w-100" id="reviewSubmitBtn">Submit Review</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Review Modal -->
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section section-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="contact-form reveal">
+                        <h2 class="section-title">Get In <strong>Touch</strong></h2>
+                        <form id="contactForm">
+                            <input type="text" class="form-control-custom" id="fullName" placeholder="Full Name" required>
+                            <input type="email" class="form-control-custom" id="email" placeholder="Email Address" required>
+                            <input type="tel" class="form-control-custom" id="phone" placeholder="Phone Number">
+                            <select class="form-control-custom" id="subject">
+                                <option value="">Select Subject</option>
+                                <option value="general">General Enquiry</option>
+                                <option value="order">Place an Order</option>
+                                <option value="partnership">Partnership</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <textarea class="form-control-custom" id="message" placeholder="Your Message" required></textarea>
+                            <button type="submit" class="btn-submit">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="reveal">
+                        <h2 class="section-title">Visit or Call <strong>Us</strong></h2>
+                        <div class="contact-info-item">
+                            <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
+                            <div>
+                                <h4>Our Location</h4>
+                                <p>Ollybee Farms, Isale Odo, Idiroko, Ogun State, Nigeria</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                            <div>
+                                <h4>Phone Number</h4>
+                                <p>+234 912 902 7731</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <h4>Email Address</h4>
+                                <p>rsdofollybeefarms001@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="social-links">
+                            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                        </div>
+                        <div class="map-container">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d253223.09732724233!2d3.77532995!3d7.37752955!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x10398d77ee6e3f2d%3A0x28538f7d55a5a5d!2sIdiroko%2C%20Ogun%20State%2C%20Nigeria!5e0!3m2!1sen!2sus!4v1699999999999!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <img src="images/ollybee logo real (2).png" alt="Ollybee Farms Logo" class="footer-logo">
+                    <p class="footer-tagline">Innovating Aquaculture, Advancing Agriculture.</p>
+                    <div class="social-links mt-3">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About</a></li>
+                        <li><a href="products.html"><i class="fas fa-chevron-right"></i> Products</a></li>
+                        <li><a href="hatchery.html"><i class="fas fa-chevron-right"></i> Hatchery</a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h4>Our Products</h4>
+                    <ul class="footer-links">
+                        <li><a href="products.html"><i class="fas fa-chevron-right"></i> African Catfish</a></li>
+                        <li><a href="products.html"><i class="fas fa-chevron-right"></i> Red Tilapia</a></li>
+                        <li><a href="products.html"><i class="fas fa-chevron-right"></i> Heterotis Niloticus</a></li>
+                        <li><a href="products.html"><i class="fas fa-chevron-right"></i> Live Fingerlings</a></li>
+                        <li><a href="feeds.html"><i class="fas fa-chevron-right"></i> Fish Feed</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h4>Contact Info</h4>
+                    <div class="contact-info-footer">
+                        <p><i class="fas fa-location-dot"></i> Isale Odo, Idiroko, Ogun State</p>
+                        <p><i class="fas fa-phone"></i> +234 912 902 7731</p>
+                        <p><i class="fas fa-envelope"></i> rsdofollybeefarms001@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Ollybee Farms. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <a href="https://wa.me/2347041512742" class="whatsapp-btn" target="_blank" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <a href="#home" class="back-to-top" id="backToTop" aria-label="Back to Top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // Navbar scroll effect
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Back to top button visibility
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+        
+        // Stats counter animation
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(counter => {
+                        const target = +counter.getAttribute('data-target');
+                        const suffix = counter.getAttribute('data-suffix') || '';
+                        let count = 0;
+                        const increment = target / 80;
+                        const timer = setInterval(() => {
+                            count += increment;
+                            if (count >= target) {
+                                counter.textContent = target + suffix;
+                                clearInterval(timer);
+                            } else {
+                                counter.textContent = Math.floor(count) + suffix;
+                            }
+                        }, 20);
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        document.querySelectorAll('.stats-section').forEach(el => statsObserver.observe(el));
+        
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.reveal').forEach(el => {
+            revealObserver.observe(el);
+        });
+        
+        // Contact form validation
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let isValid = true;
+            const fields = ['fullName', 'email', 'phone', 'message'];
+            
+            fields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                const value = field.value.trim();
+                field.classList.remove('is-valid', 'is-invalid');
+                
+                if (fieldId === 'email') {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (emailRegex.test(value)) {
+                        field.classList.add('is-valid');
+                    } else {
+                        field.classList.add('is-invalid');
+                        isValid = false;
+                    }
+                } else if (fieldId === 'phone') {
+                    if (value === '' || /^[+]?[\d\s-]{10,}$/.test(value)) {
+                        if (value !== '') field.classList.add('is-valid');
+                    } else {
+                        field.classList.add('is-invalid');
+                        isValid = false;
+                    }
+                } else {
+                    if (value.length > 0) {
+                        field.classList.add('is-valid');
+                    } else {
+                        field.classList.add('is-invalid');
+                        isValid = false;
+                    }
+                }
+            });
+            
+            if (isValid) {
+                alert('Thank you for your message! We will get back to you soon.');
+                contactForm.reset();
+                document.querySelectorAll('.is-valid').forEach(el => el.classList.remove('is-valid'));
+            }
+        });
+        
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        
+        // Active nav link update on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+    <script src="js/convex-client.js"></script>
+    <script>
+        // Star rating interaction
+        document.addEventListener('click', function(e) {
+            const star = e.target.closest('.star-rating i');
+            if (!star) return;
+            const rating = parseInt(star.dataset.star);
+            document.getElementById('reviewRating').value = rating;
+            const stars = document.querySelectorAll('.star-rating i');
+            stars.forEach((s, i) => {
+                s.className = i < rating ? 'fas fa-star' : 'far fa-star';
+                s.style.color = i < rating ? '#f5a623' : '#d1d5db';
+            });
+        });
+
+        // Open review modal
+        function openReviewModal() {
+            document.getElementById('reviewForm').reset();
+            document.getElementById('reviewRating').value = 0;
+            document.querySelectorAll('.star-rating i').forEach(s => {
+                s.className = 'far fa-star';
+                s.style.color = '#d1d5db';
+            });
+            new bootstrap.Modal(document.getElementById('reviewModal')).show();
+        }
+
+        // Submit review
+        document.getElementById('reviewForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('reviewName').value.trim();
+            const rating = parseInt(document.getElementById('reviewRating').value);
+            const message = document.getElementById('reviewMessage').value.trim();
+
+            if (!name || !message || !rating) {
+                alert('Please fill all fields and select a rating.');
+                return;
+            }
+
+            const btn = document.getElementById('reviewSubmitBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Submitting...';
+
+            try {
+                await convexMutation("functions/testimonials.js:submit", { name, rating, message });
+                btn.innerHTML = '<i class="fas fa-check me-2"></i>Thank you!';
+                btn.style.background = '#22c55e';
+                setTimeout(() => {
+                    bootstrap.Modal.getInstance(document.getElementById('reviewModal')).hide();
+                    btn.disabled = false;
+                    btn.innerHTML = 'Submit Review';
+                    btn.style.background = '';
+                    document.getElementById('reviewForm').reset();
+                }, 1500);
+            } catch(e) {
+                alert('Failed to submit review. Please try again.');
+                btn.disabled = false;
+                btn.innerHTML = 'Submit Review';
+            }
+        });
+
+        // Load testimonials from Convex
+        async function loadTestimonials() {
+            try {
+                const testimonials = await convexQuery("functions/testimonials.js:listApproved");
+                const container = document.getElementById('testimonialsContainer');
+                
+                if (!testimonials || testimonials.length === 0) {
+                    container.innerHTML = '<div class="text-center" style="color: var(--gray); padding: 40px;">No reviews yet. Be the first to review us!</div>';
+                    return;
+                }
+
+                container.innerHTML = testimonials.map(t => {
+                    const stars = Array(5).fill().map((_, i) => 
+                        `<i class="${i < t.rating ? 'fas' : 'far'} fa-star" style="color: var(--amber); font-size: 14px;"></i>`
+                    ).join('');
+                    const initials = t.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+                    return `
+                        <div class="testimonial-card reveal">
+                            <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+                            <p class="testimonial-text">${t.message}</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar"><img src="https://placehold.co/60x60/f0f4ff/0d1f4e?text=${initials}" alt="${t.name}"></div>
+                                <div class="author-info">
+                                    <h4>${t.name}</h4>
+                                    <div class="stars">${stars}</div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                // Trigger reveal animations for new cards
+                const newReveals = container.querySelectorAll('.reveal');
+                const obs = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+                newReveals.forEach(el => obs.observe(el));
+            } catch(e) {
+                console.error("Failed to load testimonials:", e);
+            }
+        }
+        loadTestimonials();
+    </script>
+</body>
+</html>

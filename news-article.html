@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News Article — Ollybee Farms</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --navy: #0d1f4e; --navy-dark: #0a3060; --amber: #f5a623; --amber-dark: #e09513; --white: #ffffff; --light-bg: #f0f4ff; --gray: #6b7280; --font-heading: 'Exo 2', sans-serif; --font-body: 'DM Sans', sans-serif; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-body); color: #111; line-height: 1.8; padding-top: 75px; }
+        h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 700; }
+        
+        .navbar { position: fixed; top: 0; width: 100%; z-index: 1000; background: #fff; box-shadow: 0 2px 15px rgba(13,31,78,0.08); padding: 12px 0; }
+        .navbar-logo { height: 50px; }
+        .nav-link { color: var(--navy) !important; font-weight: 600; margin: 0 12px; }
+        .nav-link:hover, .nav-link.active { color: var(--amber) !important; }
+        .btn-cta-nav { background: var(--amber); color: var(--navy) !important; padding: 10px 25px !important; border-radius: 50px; font-weight: 600; text-decoration: none; border: 2px solid var(--amber); }
+        .btn-cta-nav:hover { background: var(--amber-dark); }
+        
+        .article-hero { background: linear-gradient(135deg, var(--navy), var(--navy-dark)); padding: 120px 0 60px; color: white; }
+        .article-hero h1 { font-size: 2.5rem; margin-bottom: 16px; }
+        .article-meta { color: rgba(255,255,255,0.8); display: flex; gap: 20px; flex-wrap: wrap; }
+        .article-meta i { color: var(--amber); margin-right: 6px; }
+        .article-category { background: var(--amber); color: var(--navy); padding: 4px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; display: inline-block; margin-bottom: 16px; }
+        
+        .article-content { padding: 60px 0; }
+        .article-content p { font-size: 17px; margin-bottom: 20px; color: #333; }
+        .article-image { width: 100%; max-height: 400px; object-fit: cover; border-radius: 12px; margin-bottom: 30px; }
+        
+        .back-link { color: var(--amber); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 30px; }
+        .back-link:hover { color: var(--navy); gap: 12px; }
+        
+        .footer { background: #fff; padding: 50px 0 0; border-top: 3px solid var(--amber); }
+        .footer-bottom { background: var(--light-bg); padding: 20px 0; margin-top: 40px; }
+        .footer-bottom p { color: var(--gray); font-size: 13px; margin: 0; text-align: center; }
+        .loading { text-align: center; padding: 100px 0; color: var(--gray); font-size: 18px; }
+        
+        @media (max-width: 767.98px) { .article-hero h1 { font-size: 1.8rem; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><img src="images/OLLYBEE OO1.png" alt="Ollybee Farms" class="navbar-logo"></a>
+            <div class="d-flex gap-2">
+                <a href="news.html" class="btn-cta-nav"><i class="fas fa-arrow-left me-2"></i>Back to News</a>
+            </div>
+        </div>
+    </nav>
+
+    <div id="article-container">
+        <div class="loading"><i class="fas fa-spinner fa-spin me-2"></i>Loading article...</div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <img src="images/ollybee logo real (2).png" alt="Ollybee Farms" style="height:45px;margin-bottom:15px;">
+                    <p style="color:var(--gray)">Innovating Aquaculture, Advancing Agriculture.</p>
+                </div>
+                <div class="col-md-6 mb-4 text-md-end">
+                    <p style="color:var(--gray)"><i class="fas fa-phone" style="color:var(--amber);margin-right:8px;"></i>+234 912 902 7731</p>
+                    <p style="color:var(--gray)"><i class="fas fa-envelope" style="color:var(--amber);margin-right:8px;"></i>rsdofollybeefarms001@gmail.com</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom"><div class="container"><p>&copy; 2026 Ollybee Farms. All rights reserved.</p></div></div>
+    </footer>
+
+    <script src="js/convex-client.js"></script>
+    <script>
+        function formatDate(ts) { return new Date(ts).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}); }
+
+        document.addEventListener("DOMContentLoaded", async function() {
+            let slug = window.location.hash.substring(1);
+            // Clean up any trailing ? or extra characters
+            slug = slug.replace(/[\?\#].*$/, '');
+            
+            if (!slug) {
+                document.getElementById("article-container").innerHTML = '<div class="text-center py-5"><h3>No article specified</h3><a href="news.html" class="back-link">Back to News</a></div>';
+                return;
+            }
+
+            try {
+                const post = await convexQuery("functions/news.js:getBySlug", { slug });
+                
+                if (!post) {
+                    document.getElementById("article-container").innerHTML = '<div class="text-center py-5"><h3>Article not found</h3><a href="news.html" class="back-link">Back to News</a></div>';
+                    return;
+                }
+
+                document.getElementById("article-container").innerHTML = `
+                    <section class="article-hero">
+                        <div class="container">
+                            <a href="news.html" class="back-link" style="color:var(--amber);">← Back to News</a>
+                            <span class="article-category">${post.category}</span>
+                            <h1>${post.title}</h1>
+                            <div class="article-meta">
+                                <span><i class="fas fa-calendar"></i> ${formatDate(post.created_at)}</span>
+                                <span><i class="fas fa-user"></i> ${post.author}</span>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="article-content">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-8">
+                                    ${post.image_url ? '<img src="'+post.image_url+'" alt="'+post.title+'" class="article-image">' : ''}
+                                    ${post.video_url ? '<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin-bottom:30px;"><iframe src="'+post.video_url+'" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allowfullscreen></iframe></div>' : ''}
+                                    <p>${post.content}</p>
+                                </div>
+                                <div class="col-lg-4">
+                                    <div style="background:var(--light-bg);border-radius:12px;padding:24px;">
+                                        <h4 style="color:var(--navy);font-size:1.1rem;margin-bottom:16px;">About Ollybee Farms</h4>
+                                        <p style="font-size:14px;color:var(--gray);">We are a leading aquaculture farm in Nigeria, specializing in high-quality fish seeds, fingerlings, and feed. Contact us to learn more.</p>
+                                        <a href="contact.html" class="btn-cta-nav" style="display:block;text-align:center;margin-top:16px;">Contact Us</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                `;
+            } catch(e) {
+                console.error(e);
+                document.getElementById("article-container").innerHTML = '<div class="text-center py-5"><h3>Failed to load article</h3><a href="news.html" class="back-link">Back to News</a></div>';
+            }
+        });
+    </script>
+</body>
+</html>
